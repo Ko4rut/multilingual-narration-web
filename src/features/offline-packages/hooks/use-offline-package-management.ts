@@ -17,7 +17,6 @@ import type {
   OfflinePackageManagementData,
   PackageScopePayload,
 } from "../types";
-import { NO_CATEGORY_SCOPE } from "../utils";
 
 const EMPTY_DATA: OfflinePackageManagementData = {
   packages: [],
@@ -151,26 +150,19 @@ export function useOfflinePackageManagement() {
     }
     const regionId = getRequiredValue(formData, "region_id");
     const languageId = getRequiredValue(formData, "language_id");
-    const categoryValue = getRequiredValue(formData, "category_id");
-    let categoryId: string | null = categoryValue;
-    if (categoryValue === NO_CATEGORY_SCOPE || categoryValue === "") {
-      categoryId = null;
-    }
-
     if (!regionId || !languageId) {
-      setScopeError("Select a valid region, language and category.");
+      setScopeError("Select a valid region and language.");
       return;
     }
 
     const payload: PackageScopePayload = {
       region_id: regionId,
       language_id: languageId,
-      category_id: categoryId,
     };
     const duplicate = data.packages.some(function sameScope(item) {
       return item.region_id === regionId &&
         item.language_id === languageId &&
-        item.category_id === categoryId;
+        item.category_id === null;
     });
     if (duplicate) {
       setScopeError("A package for this scope already exists.");

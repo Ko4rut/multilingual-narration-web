@@ -6,6 +6,7 @@ export interface OfflinePackage {
   region_id: string;
   language_id: string;
   category_id: string | null;
+  included_category_ids: string[];
   package_key: string;
   package_name: string;
   package_url: string | null;
@@ -59,7 +60,6 @@ export interface OfflinePackageManagementData {
 export interface PackageScopePayload {
   region_id: string;
   language_id: string;
-  category_id: string | null;
 }
 
 export interface OfflinePackageTableProps {
@@ -89,7 +89,6 @@ export interface PackageScopeFormSheetProps {
   errorMessage: string | null;
   regions: OfflineCatalogRegion[];
   languages: OfflineCatalogLanguage[];
-  categories: OfflineCatalogCategory[];
   onOpenChange(open: boolean): void;
   onSubmit(data: FormData): void;
 }

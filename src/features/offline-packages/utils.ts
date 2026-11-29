@@ -7,8 +7,6 @@ import type {
   OfflinePackageStatus,
 } from "./types";
 
-export const NO_CATEGORY_SCOPE = "__none__";
-
 export function getRegionName(
   regionId: string,
   regions: OfflineCatalogRegion[],
@@ -27,16 +25,15 @@ export function getLanguageName(
   })?.language_name ?? languageId;
 }
 
-export function getCategoryName(
-  categoryId: string | null,
+export function getIncludedCategoryNames(
+  categoryIds: string[],
   categories: OfflineCatalogCategory[],
 ): string {
-  if (categoryId === null) {
-    return "All POI categories";
-  }
-  return categories.find(function findCategory(item) {
-    return item.id === categoryId;
-  })?.category_name ?? categoryId;
+  return categoryIds.map(function categoryName(categoryId) {
+    return categories.find(function findCategory(item) {
+      return item.id === categoryId;
+    })?.category_name ?? categoryId;
+  }).join(", ") || "No included categories";
 }
 
 export function formatPackageBytes(
@@ -95,8 +92,8 @@ export function summarizeOfflinePackages(packages: OfflinePackage[]) {
     building: packages.filter(function isBuilding(item) {
       return item.package_status === "BUILDING";
     }).length,
-    categories: packages.filter(function hasCategory(item) {
-      return item.category_id !== null;
-    }).length,
+    categories: new Set(packages.flatMap(function includedCategories(item) {
+      return item.included_category_ids;
+    })).size,
   };
 }

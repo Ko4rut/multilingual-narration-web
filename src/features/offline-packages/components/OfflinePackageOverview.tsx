@@ -28,7 +28,7 @@ export function OfflinePackageOverview() {
     <PageLayout>
       <PageLayoutHeader
         title="Offline Packages"
-        description="Manage published packages and category-specific scopes."
+        description="Manage offline packages by region and language."
       >
         <Button
           type="button"
@@ -70,9 +70,9 @@ export function OfflinePackageOverview() {
           icon={<Layers3 />}
         />
         <PageLayoutStat
-          label="Category scopes"
+          label="Included POI Categories"
           value={summary.categories.toLocaleString(locale)}
-          description="Packages scoped to one POI category"
+          description="Distinct categories in package items"
           icon={<Tags />}
         />
       </PageLayoutOverview>
@@ -127,7 +127,6 @@ export function OfflinePackageOverview() {
         errorMessage={management.scopeError}
         regions={management.data.regions}
         languages={management.data.languages}
-        categories={management.data.categories}
         onOpenChange={management.changeScopeOpen}
         onSubmit={management.submitScope}
       />

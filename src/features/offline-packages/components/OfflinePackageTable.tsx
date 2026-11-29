@@ -18,10 +18,9 @@ import type { DataTableColumn, DataTableFilter } from "@/types/shared/data-table
 import type { OfflinePackage } from "../types";
 import type { OfflinePackageTableProps } from "../types";
 import {
-  NO_CATEGORY_SCOPE,
   formatPackageBytes,
   formatPackageDate,
-  getCategoryName,
+  getIncludedCategoryNames,
   getLanguageName,
   getPackageStatusLabel,
   getPackageStatusTone,
@@ -63,7 +62,7 @@ export function OfflinePackageTable({
         return [
           getRegionName(item.region_id, regions),
           getLanguageName(item.language_id, languages),
-          getCategoryName(item.category_id, categories),
+          getIncludedCategoryNames(item.included_category_ids, categories),
         ].join(" ");
       },
       cell: function scopeCell(item) {
@@ -74,7 +73,7 @@ export function OfflinePackageTable({
             </span>
             <span className="text-muted-foreground">
               {getLanguageName(item.language_id, languages)} ·{" "}
-              {t(getCategoryName(item.category_id, categories))}
+              {t(getIncludedCategoryNames(item.included_category_ids, categories))}
             </span>
           </div>
         );
@@ -130,12 +129,9 @@ export function OfflinePackageTable({
   const languageOptions = languages.map(function languageOption(item) {
     return { value: item.id, label: item.language_name };
   });
-  const categoryOptions = [
-    { value: NO_CATEGORY_SCOPE, label: t("All POI categories (base scope)") },
-    ...categories.map(function categoryOption(item) {
-      return { value: item.id, label: item.category_name };
-    }),
-  ];
+  const categoryOptions = categories.map(function categoryOption(item) {
+    return { value: item.id, label: item.category_name };
+  });
   const statusOptions = [
     { value: "PUBLISHED", label: t("Published") },
     { value: "BUILDING", label: t("Building") },
@@ -160,10 +156,10 @@ export function OfflinePackageTable({
     {
       id: "category_id",
       label: "Category",
-      allLabel: "Any category scope",
+      allLabel: "All POI categories",
       options: categoryOptions,
       getValue: function categoryFilter(item) {
-        return item.category_id ?? NO_CATEGORY_SCOPE;
+        return item.included_category_ids;
       },
     },
     {

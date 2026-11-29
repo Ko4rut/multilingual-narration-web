@@ -9,7 +9,7 @@ import type { OfflinePackageDetailSheetProps } from "../types";
 import {
   formatPackageBytes,
   formatPackageDate,
-  getCategoryName,
+  getIncludedCategoryNames,
   getLanguageName,
   getPackageStatusLabel,
   getPackageStatusTone,
@@ -70,9 +70,9 @@ export function OfflinePackageDetailSheet({
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-muted-foreground">{t("POI Category")}</dt>
+                  <dt className="text-muted-foreground">{t("Included POI Categories")}</dt>
                   <dd className="font-medium text-foreground">
-                    {t(getCategoryName(packageRecord.category_id, categories))}
+                    {t(getIncludedCategoryNames(packageRecord.included_category_ids, categories))}
                   </dd>
                 </div>
                 <div>
