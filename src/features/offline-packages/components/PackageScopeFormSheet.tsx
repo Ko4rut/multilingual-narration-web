@@ -6,7 +6,6 @@ import { FeatureFormSheet, FormCombobox, FormField } from "@/components/shared/F
 import { usePreferences } from "@/features/settings/hooks/use-preferences";
 
 import type { PackageScopeFormSheetProps } from "../types";
-import { NO_CATEGORY_SCOPE } from "../utils";
 
 export function PackageScopeFormSheet({
   open,
@@ -14,7 +13,6 @@ export function PackageScopeFormSheet({
   errorMessage,
   regions,
   languages,
-  categories,
   onOpenChange,
   onSubmit,
 }: PackageScopeFormSheetProps) {
@@ -29,12 +27,6 @@ export function PackageScopeFormSheet({
     .map(function languageOption(language) {
       return { value: language.id, label: language.language_name };
     });
-  const categoryOptions = [
-    { value: NO_CATEGORY_SCOPE, label: t("All POI categories (base scope)") },
-    ...categories.map(function categoryOption(category) {
-      return { value: category.id, label: category.category_name };
-    }),
-  ];
 
   return (
     <FeatureFormSheet
@@ -42,7 +34,7 @@ export function PackageScopeFormSheet({
       onOpenChange={onOpenChange}
       mode="create"
       entityLabel={t("Package scope")}
-      description={t("Choose the Region, Language and optional Category for a new package scope.")}
+      description={t("Choose the Region and Language for a new package scope.")}
       onSubmit={onSubmit}
       footer={
         <div className="flex w-full justify-end gap-2">
@@ -87,21 +79,8 @@ export function PackageScopeFormSheet({
           placeholder="Select a language"
         />
       </FormField>
-      <FormField
-        label={t("POI Category")}
-        htmlFor="offline-scope-category"
-        hint={t("Select a specific category to create a scoped package, or leave the base scope.")}
-      >
-        <FormCombobox
-          id="offline-scope-category"
-          name="category_id"
-          options={categoryOptions}
-          defaultValue={NO_CATEGORY_SCOPE}
-          placeholder="All POI categories (base scope)"
-        />
-      </FormField>
       <div className="rounded-lg border border-border bg-muted/30 p-3 text-xs leading-relaxed text-muted-foreground">
-        {t("The Backend worker builds and publishes packages automatically. Existing published packages cannot be recategorized.")}
+        {t("The Backend worker builds and publishes packages automatically. Categories are derived from package items.")}
       </div>
       <p className="text-xs text-muted-foreground">
         {t("Scope registration requires the Backend API. If it is not installed yet, the request will be rejected without changing data.")}

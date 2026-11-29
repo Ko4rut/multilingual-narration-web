@@ -61,8 +61,7 @@ export async function loadOfflinePackageItemsAction(
 }
 
 /**
- * Không sửa category_id trên package đã publish: category là một phần package_key.
- * Chỉ đăng ký scope mới; Backend worker chịu trách nhiệm xây dựng và publish.
+ * Đăng ký scope Region + Language; category chỉ dùng để lọc package hiện hữu.
  */
 export async function registerOfflinePackageScopeAction(
   payload: PackageScopePayload,
@@ -73,14 +72,9 @@ export async function registerOfflinePackageScopeAction(
     !payload.region_id.trim() ||
     !payload.language_id.trim() ||
     payload.region_id.length > 50 ||
-    payload.language_id.length > 50 ||
-    (payload.category_id !== null && (
-      typeof payload.category_id !== "string" ||
-      !payload.category_id.trim() ||
-      payload.category_id.length > 50
-    ))
+    payload.language_id.length > 50
   ) {
-    return { data: null, error: "Select a valid region, language and category." };
+    return { data: null, error: "Select a valid region and language." };
   }
 
   try {
@@ -97,30 +91,27 @@ export async function registerOfflinePackageScopeAction(
     const languageExists = catalog.languages.some(function isLanguage(item) {
       return item.id === payload.language_id && item.language_status === "SUPPORTED";
     });
-    let categoryExists = payload.category_id === null;
-    if (!categoryExists) {
-      categoryExists = catalog.categories.some(function isCategory(item) {
-        return item.id === payload.category_id;
-      });
-    }
-    if (!regionExists || !languageExists || !categoryExists) {
-      return { data: null, error: "Select a valid region, language and category." };
+    if (!regionExists || !languageExists) {
+      return { data: null, error: "Select a valid region and language." };
     }
     const alreadyExists = catalog.packages.some(function sameScope(item) {
       return item.region_id === payload.region_id &&
         item.language_id === payload.language_id &&
-        item.category_id === payload.category_id;
+        item.category_id === null;
     });
     if (alreadyExists) {
       return { data: null, error: "A package for this scope already exists." };
     }
-    await registerOfflinePackageScope(token, payload);
+    await registerOfflinePackageScope(token, {
+      region_id: payload.region_id,
+      language_id: payload.language_id,
+    });
     return { data: true, error: null };
   } catch (error) {
     if (isAxiosError(error) && error.response?.status === 404) {
       return {
         data: null,
-        error: "The Backend does not support category package registration yet.",
+        error: "The Backend does not support package scope registration yet.",
       };
     }
     return {

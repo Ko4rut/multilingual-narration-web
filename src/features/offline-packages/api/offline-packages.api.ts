@@ -23,6 +23,12 @@ export async function getOfflinePackageManagement(
     api.get<OfflineCatalogCategory[]>("/catalog/categories"),
   ]);
 
+  if (page.items.some(function missingCategories(item) {
+    return !Array.isArray(item.included_category_ids);
+  })) {
+    throw new Error("The Backend must expose included_category_ids for offline packages.");
+  }
+
   return {
     packages: page.items,
     regions: regions.data,
