@@ -1,6 +1,6 @@
 "use client";
 
-/** Màn hình quản lý các scope/release offline, giữ thao tác publish ở worker. */
+/** Màn hình theo dõi các gói offline do Backend worker tự động phát hành. */
 import { Boxes, FolderCheck, Layers3, RefreshCw, Tags } from "lucide-react";
 
 import {
@@ -17,7 +17,6 @@ import { useOfflinePackageManagement } from "../hooks/use-offline-package-manage
 import { summarizeOfflinePackages } from "../utils";
 import { OfflinePackageDetailSheet } from "./OfflinePackageDetailSheet";
 import { OfflinePackageTable } from "./OfflinePackageTable";
-import { PackageScopeFormSheet } from "./PackageScopeFormSheet";
 
 export function OfflinePackageOverview() {
   const { t, locale } = usePreferences();
@@ -28,7 +27,7 @@ export function OfflinePackageOverview() {
     <PageLayout>
       <PageLayoutHeader
         title="Offline Packages"
-        description="Manage offline packages by region and language."
+        description="Monitor automatically generated offline packages by region and language."
       >
         <Button
           type="button"
@@ -39,21 +38,13 @@ export function OfflinePackageOverview() {
           <RefreshCw aria-hidden="true" className="size-4" />
           {t("Refresh")}
         </Button>
-        <Button
-          type="button"
-          disabled={management.isLoading || management.loadError !== null}
-          onClick={management.openScopeForm}
-        >
-          <Layers3 aria-hidden="true" className="size-4" />
-          {t("Create package scope")}
-        </Button>
       </PageLayoutHeader>
 
       <PageLayoutOverview aria-label={t("Offline packages overview")}>
         <PageLayoutStat
           label="Total packages"
           value={summary.total.toLocaleString(locale)}
-          description="Registered package records"
+          description="Automatically generated packages"
           icon={<Boxes />}
         />
         <PageLayoutStat
@@ -66,7 +57,7 @@ export function OfflinePackageOverview() {
         <PageLayoutStat
           label="Building packages"
           value={summary.building.toLocaleString(locale)}
-          description="Waiting for publication"
+          description="Packages currently being built"
           icon={<Layers3 />}
         />
         <PageLayoutStat
@@ -78,7 +69,7 @@ export function OfflinePackageOverview() {
       </PageLayoutOverview>
 
       <div className="rounded-xl border border-border bg-card px-4 py-3 text-xs leading-relaxed text-muted-foreground">
-        {t("Packages are built and published automatically by the Backend. Creating a scope does not directly publish a package.")}
+        {t("Packages are automatically built, updated, and published by the Backend based on eligible POIs and narration content.")}
       </div>
 
       {management.isLoading && (
@@ -90,11 +81,6 @@ export function OfflinePackageOverview() {
         <div role="alert" className="rounded-lg border border-destructive/30 bg-destructive/5 p-4 text-sm text-destructive">
           {t(management.loadError)}
         </div>
-      )}
-      {management.feedback && (
-        <p role="status" className="rounded-lg border border-success/40 bg-success/10 p-3 text-xs text-success">
-          {t(management.feedback)}
-        </p>
       )}
 
       {!management.isLoading && management.loadError === null && (
@@ -120,15 +106,6 @@ export function OfflinePackageOverview() {
         languages={management.data.languages}
         categories={management.data.categories}
         onOpenChange={management.changeDetailsOpen}
-      />
-      <PackageScopeFormSheet
-        open={management.isScopeOpen}
-        isSaving={management.isSavingScope}
-        errorMessage={management.scopeError}
-        regions={management.data.regions}
-        languages={management.data.languages}
-        onOpenChange={management.changeScopeOpen}
-        onSubmit={management.submitScope}
       />
     </PageLayout>
   );
