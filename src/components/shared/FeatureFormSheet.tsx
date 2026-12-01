@@ -210,6 +210,9 @@ export function FormCombobox({
 
   return (
     <Combobox
+      // Khởi tạo lại Combobox khi sheet chuyển sang bản ghi có giá trị khác.
+      // Nhờ đó Base UI không nhận defaultValue mới trên cùng một instance.
+      key={defaultValue ?? "empty"}
       name={name}
       defaultValue={defaultValue ?? null}
       onValueChange={onValueChange}
