@@ -2,73 +2,45 @@ import type { ReactNode } from "react";
 
 export type Period = "7" | "30" | "90";
 
-export type DashboardStat = {
-  label: string;
-  value: number | string;
-  change?: string;
-  positive?: boolean;
+// Refactor
+export type DashboardSummary = {
+    total_listening_sessions: number;
+    total_active_pois: number;
+    completion_rate: number | null;
+    average_listening_duration_sec: number | null;
 };
 
-export type ListeningDashboardSummary = {
-  total_listening_sessions: number;
+export type ListeningDurationPoint = {
+    date: string;
+    duration_sec: number;
+};
+
+export type ListeningDurationTrend = {
+    total_duration_sec: number;
+    points: ListeningDurationPoint[];
 };
 
 export type PopularPoi = {
-  name: string;
-  plays: number;
+    poi_id: string;
+    poi_name: string;
+    total_plays: number;
+};
+
+export type ListeningHeatmapCell = {
+    day_of_week: number;
+    hour: number;
+    total_plays: number;
+};
+
+export type HourlyListeningActivity = {
+    hour: number;
+    total_plays: number;
 };
 
 export type DashboardData = {
-  stats: DashboardStat[];
-  minutes: number;
-  trend: number[];
-  popularPois: PopularPoi[];
-  hourlyVisits: number[];
-  heatmap: number[][];
-};
-
-export type DashboardOverviewProps = {
-  data: DashboardData;
-  period: Period;
-};
-
-export type PeriodFilterProps = {
-  period: Period;
-};
-
-export type StatCardProps = {
-  stat: DashboardStat;
-};
-
-export type StatsGridProps = {
-  stats: DashboardStat[];
-};
-
-export type ChartProps = {
-  values: number[];
-};
-
-export type PopularPoisProps = {
-  pois: PopularPoi[];
-};
-
-export type VisitorHeatmapProps = {
-  values: number[][];
-};
-
-export type DashboardPanelProps = {
-  title: string;
-  description: string;
-  action?: ReactNode;
-  children: ReactNode;
-};
-
-export type DashboardPanelActionProps = {
-  action: ReactNode;
-};
-
-export type DashboardPageProps = {
-  searchParams: Promise<{
-    period?: string | string[];
-  }>;
+    summary: DashboardSummary;
+    listening_duration_trend: ListeningDurationTrend;
+    popular_pois: PopularPoi[];
+    listening_heatmap: ListeningHeatmapCell[];
+    hourly_listening_activity: HourlyListeningActivity[];
 };
