@@ -1,6 +1,6 @@
 /**
  * Adapter FastAPI cho Offline Package Admin.
- * Admin đọc các bản ghi hiện hữu; scope registration chỉ dùng API server-side.
+ * Admin chỉ đọc các bản ghi hiện hữu.
  */
 import { api, bearerAuthorization, getAllApiPages } from "@/service/api";
 import type {
@@ -10,7 +10,6 @@ import type {
   OfflinePackage,
   OfflinePackageItem,
   OfflinePackageManagementData,
-  PackageScopePayload,
 } from "../types";
 
 export async function getOfflinePackageManagement(
@@ -46,17 +45,4 @@ export async function getOfflinePackageItems(
     { headers: bearerAuthorization(accessToken) },
   );
   return response.data;
-}
-
-/**
- * Endpoint scope registration được đề xuất cho Backend nhưng chưa triển khai.
- * Server action báo lỗi thật (không thêm package giả vào UI) nếu API là 404.
- */
-export async function registerOfflinePackageScope(
-  accessToken: string,
-  payload: PackageScopePayload,
-): Promise<void> {
-  await api.post("/admin/offline/package-scopes", payload, {
-    headers: bearerAuthorization(accessToken),
-  });
 }

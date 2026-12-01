@@ -57,11 +57,6 @@ export interface OfflinePackageManagementData {
   categories: OfflineCatalogCategory[];
 }
 
-export interface PackageScopePayload {
-  region_id: string;
-  language_id: string;
-}
-
 export interface OfflinePackageTableProps {
   packages: OfflinePackage[];
   regions: OfflineCatalogRegion[];
@@ -81,14 +76,4 @@ export interface OfflinePackageDetailSheetProps {
   languages: OfflineCatalogLanguage[];
   categories: OfflineCatalogCategory[];
   onOpenChange(open: boolean): void;
-}
-
-export interface PackageScopeFormSheetProps {
-  open: boolean;
-  isSaving: boolean;
-  errorMessage: string | null;
-  regions: OfflineCatalogRegion[];
-  languages: OfflineCatalogLanguage[];
-  onOpenChange(open: boolean): void;
-  onSubmit(data: FormData): void;
 }

@@ -4,7 +4,7 @@ import { OfflinePackageOverview } from "@/features/offline-packages/components/O
 
 export const metadata: Metadata = {
   title: "Offline Packages | MANS Admin",
-  description: "Manage offline package releases and region-language-category scopes.",
+  description: "Monitor automatically generated offline package releases by region and language.",
 };
 
 export default function OfflinePackagesPage() {
