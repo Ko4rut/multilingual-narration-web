@@ -15,7 +15,12 @@ export function useDashboardOverview({ data, period }: DashboardOverviewProps) {
   }
 
   const chartKey = `${period}-${replay}`;
-  const minutesLabel = `${data.minutes.toLocaleString(locale)} ${t("minutes")}`;
+  const totalDurationSec = data.listening_duration_trend.total_duration_sec;
+  const totalMinutes = totalDurationSec / 60;
+  const formattedMinutes = totalMinutes.toLocaleString(locale, {
+    maximumFractionDigits: 2,
+  });
+  const minutesLabel = `${formattedMinutes} ${t("minutes")}`;
 
   return {
     t,

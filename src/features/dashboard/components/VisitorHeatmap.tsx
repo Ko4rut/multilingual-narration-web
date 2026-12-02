@@ -4,13 +4,13 @@ import { useVisitorHeatmap } from "../hooks/use-visitor-heatmap";
 import type { VisitorHeatmapProps } from "../types";
 import { DashboardPanel } from "./DashboardPanel";
 
-export function VisitorHeatmap({ values }: VisitorHeatmapProps) {
-  const { rows, legend, hours, lessLabel, moreLabel } = useVisitorHeatmap(values);
+export function VisitorHeatmap({ cells }: VisitorHeatmapProps) {
+  const { rows, legend, hours, lessLabel, moreLabel } = useVisitorHeatmap(cells);
 
   return (
     <DashboardPanel
       title="Visitor Heatmap"
-      description="Peak visitor activity distribution"
+      description="Listening activity by weekday and hour"
     >
       <div className="heatmap">
         {rows.map(function renderRow(row) {

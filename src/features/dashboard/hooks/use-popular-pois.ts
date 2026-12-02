@@ -8,18 +8,23 @@ export function usePopularPois(pois: PopularPoi[]) {
   let maximumPlays = 1;
 
   for (const poi of pois) {
-    maximumPlays = Math.max(maximumPlays, poi.plays);
+    maximumPlays = Math.max(maximumPlays, poi.total_plays);
   }
 
-  return pois.map(function preparePoi(poi, index) {
-    const playsLabel = `${poi.plays.toLocaleString(locale)} ${t("plays")}`;
+  const items = pois.map(function preparePoi(poi, index) {
+    const playsLabel = `${poi.total_plays.toLocaleString(locale)} ${t("plays")}`;
+
+    const progress = poi.total_plays / maximumPlays * 100;
 
     return {
-      name: poi.name,
+      id: poi.poi_id,
+      name: poi.poi_name,
       rank: String(index + 1).padStart(2, "0"),
       playsLabel,
-      progress: poi.plays / maximumPlays * 100,
-      progressLabel: `${poi.name}: ${playsLabel}`,
+      progress: progress,
+      progressLabel: `${poi.poi_name}: ${playsLabel}`,
     };
   });
+
+  return { items, emptyLabel: t("No listening data for this period.") };
 }

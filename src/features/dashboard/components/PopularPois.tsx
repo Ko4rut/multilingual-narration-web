@@ -6,7 +6,18 @@ import type { PopularPoisProps } from "../types";
 import { DashboardPanel } from "./DashboardPanel";
 
 export function PopularPois({ pois }: PopularPoisProps) {
-  const items = usePopularPois(pois);
+  const { items, emptyLabel } = usePopularPois(pois);
+
+  if (items.length === 0) {
+    return (
+      <DashboardPanel
+        title="Most Popular POIs (Plays)"
+        description="Highest played Vietnamese landmark guides"
+      >
+        <p className="chart-readout">{emptyLabel}</p>
+      </DashboardPanel>
+    );
+  }
 
   return (
     <DashboardPanel
@@ -16,7 +27,7 @@ export function PopularPois({ pois }: PopularPoisProps) {
       <ol className="popular-list">
         {items.map(function renderPoi(poi) {
           return (
-            <li key={poi.name}>
+            <li key={poi.id}>
               <div>
                 <span>
                   <b className="accent">{poi.rank}</b>

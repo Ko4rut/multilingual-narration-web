@@ -1,10 +1,10 @@
 "use client";
 
 import { useVisitsChart } from "../hooks/use-visits-chart";
-import type { ChartProps } from "../types";
+import type { VisitsChartProps } from "../types";
 
-export function VisitsChart({ values }: ChartProps) {
-  const { bars, hourLabels, readout } = useVisitsChart(values);
+export function VisitsChart({ activities }: VisitsChartProps) {
+  const { bars, hourLabels, readout } = useVisitsChart(activities);
 
   return (
     <>

@@ -1,6 +1,17 @@
 # Agent handoff
 
-Status: complete.
+Status: complete for implementation; runtime verification pending.
+
+## Dashboard live API integration
+
+- Dashboard fetches `/api/v1/admin/dashboard` with the selected URL period and server-side access token. All cards and charts consume real API data.
+- Removed the dashboard mock and fake change badges. Preserved period selection, chart replay, translations and existing UI primitives.
+- Heatmap renders 7 × 24 cells; hourly chart renders all 24 hours. Duration chart shows actual dates and minutes; missing daily points are not fabricated.
+- Verification: GitHub source review only; lint, typecheck, build and browser checks require a local checkout with dependencies and a running backend. Run `npm run lint`, `npm run typecheck`, `npm run build`, then test all reporting periods and empty data in the browser.
+
+## Previous handoff (historical)
+
+Historical status: complete.
 
 ## Latest completed work: dashboard shadcn/ui migration
 
@@ -27,7 +38,7 @@ Status: complete.
 - Skill `quick_validate.py`: passed.
 - `git diff --check`: no whitespace errors.
 
-## Runtime and remaining work
+## Historical runtime and remaining work
 
 - Dev server started at http://localhost:3000 (exec session 44291); verify whether it is still running before starting another.
 - No pending tasks for this request. Authentication is intentionally mock and password recovery remains a placeholder.

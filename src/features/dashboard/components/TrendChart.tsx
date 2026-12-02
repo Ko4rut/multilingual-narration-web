@@ -1,10 +1,14 @@
 "use client";
 
 import { useTrendChart } from "../hooks/use-trend-chart";
-import type { ChartProps } from "../types";
+import type { TrendChartProps } from "../types";
 
-export function TrendChart({ values }: ChartProps) {
-  const chart = useTrendChart(values);
+export function TrendChart({ points }: TrendChartProps) {
+  const chart = useTrendChart(points);
+
+  if (points.length === 0) {
+    return <p className="chart-readout">{chart.readout}</p>;
+  }
 
   return (
     <div>

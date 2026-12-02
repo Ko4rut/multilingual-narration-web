@@ -1,4 +1,3 @@
-
 "use client";
 
 import { RotateCcw } from "lucide-react";
@@ -76,8 +75,8 @@ export function DashboardOverview(props: DashboardOverviewProps) {
           <VisitorHeatmap cells={data.listening_heatmap} />
 
           <DashboardPanel
-            title="Peak Visiting Time"
-            description="Hourly visitor volume distribution"
+            title="Peak Listening Time"
+            description="Hourly listening activity"
           >
             <VisitsChart
               key={chartKey}

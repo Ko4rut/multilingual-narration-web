@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 export type Period = "7" | "30" | "90";
 
-// Refactor
+// API response types
 export type DashboardSummary = {
     total_listening_sessions: number;
     total_active_pois: number;
@@ -56,4 +56,44 @@ export type DashboardPageProps = {
 export type DashboardOverviewProps = {
     data: DashboardData;
     period: Period;
+};
+
+export type PeriodFilterProps = {
+  period: Period;
+};
+
+export type DashboardPanelProps = {
+  title: string;
+  description: string;
+  action?: ReactNode;
+  children: ReactNode;
+};
+
+export type DashboardPanelActionProps = {
+  action?: ReactNode;
+};
+
+export type StatsGridProps = {
+  summary: DashboardSummary;
+};
+
+export type StatCardProps = {
+  label: string;
+  value: string;
+};
+
+export type TrendChartProps = {
+  points: ListeningDurationPoint[];
+};
+
+export type PopularPoisProps = {
+  pois: PopularPoi[];
+};
+
+export type VisitorHeatmapProps = {
+  cells: ListeningHeatmapCell[];
+};
+
+export type VisitsChartProps = {
+  activities: HourlyListeningActivity[];
 };

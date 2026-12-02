@@ -2,41 +2,48 @@
 
 import { useState } from "react";
 import { usePreferences } from "@/features/settings/hooks/use-preferences";
+import type { HourlyListeningActivity } from "../types";
 
-export function useVisitsChart(values: number[]) {
+export function useVisitsChart(activities: HourlyListeningActivity[]) {
   const { t, locale } = usePreferences();
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
-  const maximumValue = Math.max(1, ...values);
 
-  const bars = values.map(function prepareBar(value, index) {
-    const hourLabel = `${index + 8}:00`;
-    const label = `${hourLabel} \u2014 ${value.toLocaleString(locale)} ${t("visits")}`;
+  const counts = new Map<number, number>();
+  let maximumValue = 1;
+
+  for (const activity of activities) {
+    counts.set(activity.hour, activity.total_plays);
+    maximumValue = Math.max(maximumValue, activity.total_plays);
+  }
+
+  const bars = Array.from({ length: 24 }, function prepareBar(_, hour) {
+    const value = counts.get(hour) ?? 0;
+    const formattedHour = String(hour).padStart(2, "0");
+    const hourLabel = `${formattedHour}:00`;
+    const label = `${hourLabel} — ${value.toLocaleString(locale)} ${t("plays")}`;
+    const height = value / maximumValue * 100;
 
     function activate() {
-      setActiveIndex(index);
+      setActiveIndex(hour);
     }
 
     return {
-      index,
+      index: hour,
       hourLabel,
       label,
       style: {
-        height: `${value / maximumValue * 100}%`,
-        animationDelay: `${index * 35}ms`,
+        height: `${height}%`,
+        animationDelay: `${hour * 35}ms`,
       },
       activate,
     };
   });
 
   const hourLabels = bars.filter(function showHourLabel(bar) {
-    if (bar.index % 2 === 0) {
-      return true;
-    }
-
-    return bar.index === bars.length - 1;
+    return bar.index % 6 === 0 || bar.index === 23;
   });
 
-  let readout = t("Hourly visitor volume distribution");
+  let readout = t("Hourly listening activity");
 
   if (activeIndex !== null && bars[activeIndex] !== undefined) {
     readout = bars[activeIndex].label;

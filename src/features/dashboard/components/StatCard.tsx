@@ -1,28 +1,12 @@
-"use client";
-
-import type { ReactNode } from "react";
-import { Badge } from "@/components/ui/badge";
 import {
   Card,
   CardContent,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { useStatCard } from "../hooks/use-stat-card";
 import type { StatCardProps } from "../types";
 
-export function StatCard({ stat }: StatCardProps) {
-  const { label, value, change, changeClassName } = useStatCard(stat);
-  let changeBadge: ReactNode = null;
-
-  if (change !== undefined) {
-    changeBadge = (
-      <Badge variant="secondary" className={changeClassName}>
-        {change}
-      </Badge>
-    );
-  }
-
+export function StatCard({ label, value }: StatCardProps) {
   return (
     <Card className="stat-card min-w-0 gap-4 py-5">
       <CardHeader className="gap-3 px-4">
@@ -31,7 +15,6 @@ export function StatCard({ stat }: StatCardProps) {
             {label}
           </h2>
         </CardTitle>
-        {changeBadge}
       </CardHeader>
       <CardContent className="px-4">
         <strong className="text-[length:var(--type-metric)]">

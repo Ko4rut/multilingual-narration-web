@@ -1,4 +1,8 @@
 export const vi: Record<string, string> = {
+  "No listening data for this period.": "Không có dữ liệu nghe trong kỳ này.",
+  "Hourly listening activity": "Hoạt động nghe theo giờ",
+  "Listening activity by weekday and hour": "Hoạt động nghe theo thứ và giờ",
+  "Peak Listening Time": "Giờ nghe cao điểm",
   "Organize audio guides and recordings.": "Sắp xếp bài thuyết minh và bản ghi âm.",
   "Manage supported content languages.": "Quản lý các ngôn ngữ nội dung được hỗ trợ.",
   "Manage stories and multilingual destination content.": "Quản lý câu chuyện và nội dung địa điểm đa ngôn ngữ.",
@@ -70,7 +74,7 @@ export const vi: Record<string, string> = {
   "New passwords do not match.": "Mật khẩu mới không khớp.",
   "Password validated successfully. Demo data was not changed.": "Mật khẩu đã được kiểm tra thành công. Dữ liệu demo không bị thay đổi.",
   "Manage workspace members and accounts.": "Quản lý thành viên và tài khoản.",
-  "Dashboard Overview": "Tổng quan dashboard", "System health and global visitor activities": "Tình trạng hệ thống và hoạt động của khách tham quan", "Listening total is live · Other metrics are sample data": "Tổng lượt nghe là dữ liệu thật · Các số liệu khác là dữ liệu mẫu",
+  "Dashboard Overview": "Tổng quan dashboard", "System health and global visitor activities": "Tình trạng hệ thống và hoạt động của khách tham quan",
   "Overview": "Tổng quan", "Dashboard": "Dashboard", "Content": "Nội dung", "Catalog": "Danh mục", "System": "Hệ thống", "Settings": "Cài đặt",
   "POI Management": "Quản lý địa điểm", "POIs Content Management": "Quản lý nội dung địa điểm", "Audio Management": "Quản lý âm thanh", "User Management": "Quản lý người dùng", "Role-Based Access": "Phân quyền", "Language Management": "Quản lý ngôn ngữ", "General Settings": "Cài đặt chung",
   "Demo workspace": "Không gian demo", "Sample data": "Dữ liệu mẫu", "Profile": "Hồ sơ", "Sign out": "Đăng xuất", "Toggle sidebar": "Bật/tắt thanh bên",
