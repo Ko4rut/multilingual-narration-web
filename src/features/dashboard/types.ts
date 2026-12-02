@@ -44,3 +44,16 @@ export type DashboardData = {
     listening_heatmap: ListeningHeatmapCell[];
     hourly_listening_activity: HourlyListeningActivity[];
 };
+
+// Page Props
+export type DashboardPageProps = {
+    searchParams: Promise<{
+        period?: string | string[];
+    }>;
+};
+
+// Component Props
+export type DashboardOverviewProps = {
+    data: DashboardData;
+    period: Period;
+};

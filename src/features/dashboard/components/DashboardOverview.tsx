@@ -1,3 +1,4 @@
+
 "use client";
 
 import { RotateCcw } from "lucide-react";
@@ -7,8 +8,10 @@ import {
   PageLayoutContent,
   PageLayoutHeader,
 } from "@/components/shared/PageLayout";
+
 import { useDashboardOverview } from "../hooks/use-dashboard-overview";
 import type { DashboardOverviewProps } from "../types";
+
 import { DashboardPanel } from "./DashboardPanel";
 import { PeriodFilter } from "./PeriodFilter";
 import { PopularPois } from "./PopularPois";
@@ -19,7 +22,13 @@ import { VisitsChart } from "./VisitsChart";
 
 export function DashboardOverview(props: DashboardOverviewProps) {
   const { data, period } = props;
-  const { t, chartKey, minutesLabel, replayAnimation } = useDashboardOverview(props);
+
+  const {
+    t,
+    chartKey,
+    minutesLabel,
+    replayAnimation,
+  } = useDashboardOverview(props);
 
   return (
     <PageLayout>
@@ -28,16 +37,21 @@ export function DashboardOverview(props: DashboardOverviewProps) {
         description="System health and global visitor activities"
       >
         <div className="dashboard-actions">
-          <Button type="button" variant="outline" onClick={replayAnimation}>
+          <Button
+            type="button"
+            variant="outline"
+            onClick={replayAnimation}
+          >
             <RotateCcw aria-hidden="true" />
             {t("Replay animation")}
           </Button>
+
           <PeriodFilter period={period} />
         </div>
       </PageLayoutHeader>
 
       <PageLayoutContent>
-        <StatsGrid stats={data.stats} />
+        <StatsGrid summary={data.summary} />
 
         <div className="dashboard-grid">
           <DashboardPanel
@@ -49,25 +63,28 @@ export function DashboardOverview(props: DashboardOverviewProps) {
               </strong>
             }
           >
-            <TrendChart key={chartKey} values={data.trend} />
+            <TrendChart
+              key={chartKey}
+              points={data.listening_duration_trend.points}
+            />
           </DashboardPanel>
-          <PopularPois pois={data.popularPois} />
+
+          <PopularPois pois={data.popular_pois} />
         </div>
 
         <div className="dashboard-bottom">
-          <VisitorHeatmap values={data.heatmap} />
+          <VisitorHeatmap cells={data.listening_heatmap} />
+
           <DashboardPanel
             title="Peak Visiting Time"
             description="Hourly visitor volume distribution"
           >
-            <VisitsChart key={chartKey} values={data.hourlyVisits} />
+            <VisitsChart
+              key={chartKey}
+              activities={data.hourly_listening_activity}
+            />
           </DashboardPanel>
         </div>
-
-        <footer className="dashboard-footer">
-          <span className="status-dot" />
-          {t("Listening total is live · Other metrics are sample data")}
-        </footer>
       </PageLayoutContent>
     </PageLayout>
   );
