@@ -200,7 +200,7 @@ function DataTableToolbar({
     <div
       data-slot="data-table-toolbar"
       className={cn(
-        "flex min-w-0 flex-col gap-3 border-b border-border bg-card p-4 xl:flex-row xl:items-start xl:justify-between",
+        "flex min-w-0 flex-wrap items-start gap-3 border-b border-border bg-card p-4",
         className,
       )}
       {...props}
@@ -231,7 +231,7 @@ function DataTableToolbarActions({
     <div
       data-slot="data-table-toolbar-actions"
       className={cn(
-        "flex min-w-0 w-full items-center xl:w-auto xl:flex-1 xl:justify-end",
+        "flex min-w-0 flex-[1_1_44rem] items-center justify-end",
         className,
       )}
       {...props}
@@ -251,7 +251,7 @@ function DataTableSearch({
   return (
     <div
       data-slot="data-table-search"
-      className="relative w-full xl:max-w-sm xl:shrink-0"
+      className="relative min-w-0 flex-[1_1_20rem]"
     >
       {/* Biểu tượng nhận diện chức năng tìm kiếm. */}
       <SearchIcon
@@ -323,7 +323,7 @@ function DataTableFilter({ filterId, className }: DataTableFilterProps) {
         data-slot="data-table-filter"
         aria-label={t(filter.label)}
         className={cn(
-          "w-full min-w-0 bg-background xl:w-auto xl:min-w-36",
+          "w-full min-w-0 bg-background sm:min-w-32 sm:flex-1",
           className,
         )}
       >
@@ -428,10 +428,11 @@ function DataTableSearchableFilter({
         aria-label={t(filter.label)}
         render={
           <Button
+            data-slot="data-table-filter"
             type="button"
             variant="outline"
             className={cn(
-              "w-full min-w-0 justify-between bg-background font-normal xl:w-auto xl:min-w-64",
+              "w-full min-w-0 justify-between bg-background font-normal sm:min-w-32 sm:flex-1",
               className,
             )}
           />
@@ -471,7 +472,7 @@ function DataTableFilters({
     <div
       data-slot="data-table-filters"
       className={cn(
-        "grid min-w-0 w-full grid-cols-1 items-center gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:flex xl:flex-wrap xl:justify-end",
+        "flex min-w-0 w-full flex-wrap items-center justify-end gap-2",
         className,
       )}
       {...props}
@@ -487,7 +488,7 @@ function DataTableFilters({
         onClick={table.resetFilters}
         aria-label={t("Reset filters")}
         title={t("Reset filters")}
-        className="justify-self-start bg-background sm:justify-self-end xl:justify-self-auto"
+        className="shrink-0 bg-background"
       >
         <RotateCcwIcon aria-hidden="true" />
       </Button>
