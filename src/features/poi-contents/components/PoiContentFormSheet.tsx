@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import {
   CONTENT_STATUS,
+  CONTENT_STATUS_LABELS,
   DEFAULT_CONTENT_AUTHOR_ID,
 } from "../constants/poi-content.constants";
 import { usePoiContentFormSheet } from "../hooks/use-poi-content-form-sheet";
@@ -45,7 +46,7 @@ export function PoiContentFormSheet({
   onReject,
   onPublish,
 }: PoiContentFormSheetProps) {
-  const { t, languageOptions, statusOptions, description } =
+  const { t, languageOptions, description } =
     usePoiContentFormSheet(mode, languages);
   const defaultLanguageId = languages.find(function findEnglish(language) {
     return language.language_code === "en";
@@ -200,12 +201,15 @@ export function PoiContentFormSheet({
             "New content starts as draft; approval and publishing are separate workflows.",
           )}
         >
-          <FormCombobox
+          <Input
             id="content-status"
-            name="content_status"
-            options={statusOptions}
-            defaultValue={content?.content_status ?? CONTENT_STATUS.DRAFT}
+            value={t(
+              CONTENT_STATUS_LABELS[
+                content?.content_status ?? CONTENT_STATUS.DRAFT
+              ],
+            )}
             disabled
+            readOnly
           />
         </FormField>
       </div>
