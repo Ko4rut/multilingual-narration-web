@@ -68,7 +68,7 @@ export function AudioPreview({
                 ref={audioRef}
                 controls
                 preload="metadata"
-                className="h-10 min-w-0 flex-1"
+                className="audio-preview-player h-10 min-w-0 flex-1 rounded-full bg-selected"
               >
                 <source
                   src={selectedAudio.audio_url}

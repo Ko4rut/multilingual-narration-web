@@ -54,7 +54,21 @@
   --color-sidebar-foreground: var(--sidebar-foreground);
 }
 
-* { box-sizing: border-box; border-color: var(--border); }
+* {
+  box-sizing: border-box;
+  border-color: var(--border);
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+*::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+[data-slot="scroll-area-scrollbar"],
+[data-slot="scroll-area-corner"] {
+  display: none;
+}
 body { margin: 0; background: var(--background); color: var(--foreground); font-family: var(--font-body); font-size: var(--type-body); }
 a { text-decoration: none; color: inherit; }
 button, select { font: inherit; }
@@ -64,9 +78,28 @@ h1, h2, p { margin: 0; }
 .status-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
 .main-content { padding: 34px 30px; width: 100%; max-width: 1600px; margin-inline: auto; min-width: 0; }
 .scrollbar-hidden { -ms-overflow-style: none; scrollbar-width: none; }
-.scrollbar-hidden::-webkit-scrollbar { display: none; }
-[data-slot="data-table-panel"] [data-slot="table-container"] { -ms-overflow-style: none; scrollbar-width: none; }
-[data-slot="data-table-panel"] [data-slot="table-container"]::-webkit-scrollbar { display: none; }
+.scrollbar-hidden::-webkit-scrollbar { display: none; width: 0; height: 0; }
+.audio-preview-player {
+  color-scheme: inherit;
+  accent-color: var(--success);
+}
+.audio-preview-player::-webkit-media-controls-enclosure,
+.audio-preview-player::-webkit-media-controls-panel {
+  border-radius: 9999px;
+  background-color: var(--selected);
+}
+.audio-preview-player::-webkit-media-controls-current-time-display,
+.audio-preview-player::-webkit-media-controls-time-remaining-display {
+  color: var(--foreground);
+  text-shadow: none;
+}
+.audio-preview-player::-webkit-media-controls-play-button,
+.audio-preview-player::-webkit-media-controls-mute-button,
+.audio-preview-player::-webkit-media-controls-overflow-button,
+.audio-preview-player::-webkit-media-controls-timeline,
+.audio-preview-player::-webkit-media-controls-volume-slider {
+  filter: brightness(0) invert(1);
+}
 .mobile-sidebar-trigger { display: none; }
 .sidebar-preferences { padding: 0 8px 6px; }
 .sidebar-preferences .preference-controls { margin: 0; gap: 8px; flex-wrap: nowrap; }
