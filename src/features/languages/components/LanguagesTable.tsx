@@ -33,6 +33,7 @@ export function LanguagesTable({
   languages,
   onViewLanguage,
   onEditLanguage,
+  onToggleStatus,
   isBusy,
 }: LanguagesTableProps) {
   const { t } = usePreferences();
@@ -100,8 +101,11 @@ export function LanguagesTable({
         return (
           <div className="flex min-w-44 items-center gap-3">
             <Switch
-              disabled
+              disabled={isBusy}
               checked={isSupported}
+              onCheckedChange={function handleStatusChange() {
+                onToggleStatus(language);
+              }}
               aria-label={`${t("Toggle status")}: ${t(language.language_name)}`}
             />
             <span className="text-xs text-muted-foreground">

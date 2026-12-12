@@ -30,6 +30,7 @@ export interface LanguagesTableProps {
   languages: readonly Language[];
   onViewLanguage: (language: Language) => void;
   onEditLanguage: (language: Language) => void;
+  onToggleStatus: (language: Language) => void;
 }
 
 /** Thuộc tính Badge thể hiện trạng thái hỗ trợ ngôn ngữ. */

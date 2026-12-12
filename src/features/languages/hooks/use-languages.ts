@@ -2,8 +2,9 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { FeatureFormMode } from "@/types/shared/feature-form.types";
+import { LANGUAGE_STATUS } from "../constants/language.constants";
 import { createLanguageAction, loadLanguages, updateLanguageAction } from "../actions";
-import type { Language } from "../types/language.types";
+import type { Language, LanguageStatus } from "../types/language.types";
 import {
   createLanguagesOverviewSummary,
   getLanguageFormValue,
@@ -13,7 +14,7 @@ import {
   parseLanguageStatus,
 } from "../utils/language.utils";
 
-/** Điều phối dữ liệu API và các luồng thêm, xem và sửa ngôn ngữ. */
+/** Điều phối dữ liệu API và các luồng thêm, xem, sửa, đổi trạng thái ngôn ngữ. */
 export function useLanguages() {
   const [languages, setLanguages] = useState<Language[]>([]);
   const [isLoading, setLoading] = useState(true);
@@ -114,6 +115,35 @@ export function useLanguages() {
     }
   }
 
+  async function handleToggleStatus(language: Language) {
+    if (saving.current || isLoading) return;
+    let nextStatus: LanguageStatus = LANGUAGE_STATUS.SUPPORTED;
+    let nextFeedback = "Language support enabled for new content.";
+    if (language.language_status === LANGUAGE_STATUS.SUPPORTED) {
+      nextStatus = LANGUAGE_STATUS.UNSUPPORTED;
+      nextFeedback = "Language support paused; historical data was preserved.";
+    }
+
+    saving.current = true;
+    setSaving(true);
+    setFeedback(null);
+    setErrorMessage(null);
+    try {
+      const result = await updateLanguageAction(language.id, { language_status: nextStatus });
+      if (result.data === null) {
+        setErrorMessage(result.error);
+        return;
+      }
+      replaceLanguage(result.data);
+      setFeedback(nextFeedback);
+    } catch {
+      setErrorMessage("Unable to update language.");
+    } finally {
+      saving.current = false;
+      setSaving(false);
+    }
+  }
+
   async function handleSubmit(formData: FormData) {
     if (saving.current || isLoading || sheetMode === "view") return;
     const languageName = getLanguageFormValue(formData, "language_name");
@@ -207,6 +237,7 @@ export function useLanguages() {
     openEditSheet,
     editSelectedLanguage,
     handleSheetOpenChange,
+    handleToggleStatus,
     handleSubmit,
   };
 }

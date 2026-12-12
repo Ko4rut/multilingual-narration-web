@@ -39,6 +39,7 @@ export function LanguageOverview() {
     openEditSheet,
     editSelectedLanguage,
     handleSheetOpenChange,
+    handleToggleStatus,
     handleSubmit,
   } = useLanguages();
   let sheetKey = "create";
@@ -107,6 +108,7 @@ export function LanguageOverview() {
           languages={languages}
           onViewLanguage={openViewSheet}
           onEditLanguage={openEditSheet}
+          onToggleStatus={handleToggleStatus}
         />}
       </PageLayoutContent>
 
