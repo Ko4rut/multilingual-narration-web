@@ -23,6 +23,10 @@ import { LanguagesTable } from "./LanguagesTable";
 export function LanguageOverview() {
   const { t, locale } = usePreferences();
   const {
+    isLoading,
+    isSaving,
+    errorMessage,
+    reload,
     languages,
     overviewSummary,
     selectedLanguage,
@@ -49,7 +53,7 @@ export function LanguageOverview() {
         title="Language Management"
         description="Manage supported languages for narration content"
       >
-        <Button type="button" onClick={openCreateSheet}>
+        <Button type="button" onClick={openCreateSheet} disabled={isLoading || isSaving || errorMessage !== null}>
           {t("Add Language")}
         </Button>
       </PageLayoutHeader>
@@ -90,15 +94,26 @@ export function LanguageOverview() {
       )}
 
       <PageLayoutContent>
-        <LanguagesTable
+        {isLoading && <p role="status">{t("Loading languages...")}</p>}
+        {errorMessage && (
+          <div role="alert">
+            <p>{t(errorMessage)}</p>
+            <Button type="button" variant="outline" onClick={reload} disabled={isLoading || isSaving}>
+              {t("Retry")}
+            </Button>
+          </div>
+        )}
+        {!isLoading && <LanguagesTable
+          isBusy={isSaving || errorMessage !== null}
           languages={languages}
           onViewLanguage={openViewSheet}
           onEditLanguage={openEditSheet}
           onToggleStatus={handleToggleStatus}
-        />
+        />}
       </PageLayoutContent>
 
       <LanguageFormSheet
+        isSaving={isSaving}
         key={sheetKey}
         open={isSheetOpen}
         mode={sheetMode}

@@ -6,6 +6,7 @@ import {
   FormField,
 } from "@/components/shared/FeatureFormSheet";
 import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
 import { LANGUAGE_STATUS } from "../constants/language.constants";
 import { useLanguageFormSheet } from "../hooks/use-language-form-sheet";
 import type { LanguageFormSheetProps } from "../types/language.types";
@@ -19,6 +20,7 @@ export function LanguageFormSheet({
   onOpenChange,
   onSubmit,
   onEdit,
+  isSaving,
 }: LanguageFormSheetProps) {
   const { t, description, statusOptions } = useLanguageFormSheet(mode);
   const isViewMode = mode === "view";
@@ -33,6 +35,21 @@ export function LanguageFormSheet({
       onSubmit={onSubmit}
       canEdit={isViewMode}
       onEdit={onEdit}
+      footer={
+        <div className="flex w-full justify-end gap-2">
+          <Button type="button" variant="outline" disabled={isSaving} onClick={function close() { onOpenChange(false); }}>
+            {t("Close")}
+          </Button>
+          {isViewMode && <Button type="button" onClick={onEdit}>{t("Edit")}</Button>}
+          {!isViewMode && (
+            <Button type="submit" disabled={isSaving}>
+              {isSaving && t("Saving language...")}
+              {!isSaving && mode === "create" && t("Create")}
+              {!isSaving && mode === "edit" && t("Save changes")}
+            </Button>
+          )}
+        </div>
+      }
     >
       <FormField label={t("Language name")} htmlFor="language-name" required>
         <Input
@@ -40,7 +57,8 @@ export function LanguageFormSheet({
           name="language_name"
           defaultValue={language?.language_name ?? ""}
           placeholder={t("Enter language name")}
-          disabled={isViewMode}
+          disabled={isViewMode || isSaving}
+          maxLength={100}
           required
         />
       </FormField>
@@ -62,7 +80,7 @@ export function LanguageFormSheet({
           autoCapitalize="none"
           spellCheck={false}
           className="font-mono lowercase"
-          disabled={isViewMode}
+          disabled={isViewMode || isSaving || mode === "edit"}
           required
         />
       </FormField>
@@ -79,7 +97,7 @@ export function LanguageFormSheet({
           options={statusOptions}
           defaultValue={language?.language_status ?? LANGUAGE_STATUS.SUPPORTED}
           placeholder="Select a status"
-          disabled={isViewMode}
+          disabled={isViewMode || isSaving}
           required
         />
       </FormField>

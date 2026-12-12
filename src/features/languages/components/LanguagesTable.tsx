@@ -34,6 +34,7 @@ export function LanguagesTable({
   onViewLanguage,
   onEditLanguage,
   onToggleStatus,
+  isBusy,
 }: LanguagesTableProps) {
   const { t } = usePreferences();
   const columns: readonly DataTableColumn<Language>[] = [
@@ -100,6 +101,7 @@ export function LanguagesTable({
         return (
           <div className="flex min-w-44 items-center gap-3">
             <Switch
+              disabled={isBusy}
               checked={isSupported}
               onCheckedChange={function handleStatusChange() {
                 onToggleStatus(language);
@@ -125,7 +127,7 @@ export function LanguagesTable({
               onViewLanguage(language);
             }}
             onEdit={function handleEdit() {
-              onEditLanguage(language);
+              if (!isBusy) onEditLanguage(language);
             }}
           />
         );

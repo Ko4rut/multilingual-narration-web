@@ -13,6 +13,9 @@ export interface Language {
   language_status: LanguageStatus;
 }
 
+export type LanguageCreatePayload = Omit<Language, "id">;
+export type LanguageUpdatePayload = Partial<Pick<Language, "language_name" | "language_status">>;
+
 /** Các chỉ số tổng hợp hiển thị ở đầu trang quản lý ngôn ngữ. */
 export interface LanguagesOverviewSummary {
   totalLanguages: number;
@@ -23,6 +26,7 @@ export interface LanguagesOverviewSummary {
 
 /** Thuộc tính bảng ngôn ngữ và các hành động trên từng bản ghi. */
 export interface LanguagesTableProps {
+  isBusy: boolean;
   languages: readonly Language[];
   onViewLanguage: (language: Language) => void;
   onEditLanguage: (language: Language) => void;
@@ -36,6 +40,7 @@ export interface LanguageStatusBadgeProps {
 
 /** Thuộc tính Sheet dùng để thêm, xem và chỉnh sửa ngôn ngữ. */
 export interface LanguageFormSheetProps {
+  isSaving: boolean;
   open: boolean;
   mode: FeatureFormMode;
   language: Language | null;

@@ -20,7 +20,8 @@ MANS Admin là giao diện quản trị cho hệ thống thuyết minh tự đ�
 - Quản lý nội dung POI đa ngôn ngữ: lọc theo POI/ngôn ngữ/trạng thái, quản lý phiên bản content và bảo vệ content đang duy trì điều kiện active của POI.
 - Quản lý audio với dữ liệu và trạng thái tuân theo thiết kế cơ sở dữ liệu.
 - Quản lý người dùng bằng API thật; màn hình vai trò và ma trận phân quyền vẫn dùng dữ liệu mock.
-- Quản lý ngôn ngữ, hồ sơ cá nhân và các nhóm thiết lập hệ thống.
+- Language Management dùng API admin thật: tải cả SUPPORTED/UNSUPPORTED, thêm, sửa tên và bật/tắt trạng thái. Code chỉ nhập khi tạo; ID do Backend sinh. Token được đọc trong server action; Backend kiểm tra quyền Language Management/read|create|update. Form giữ lỗi khi lưu thất bại và khóa thao tác trong lúc gửi. Không có thao tác xóa ngôn ngữ.
+- Hồ sơ cá nhân và các nhóm thiết lập hệ thống.
 - Giao diện responsive, hỗ trợ light/dark theme và tiếng Anh/tiếng Việt.
 
 Một POI chỉ được chuyển sang `ACTIVE` khi có ít nhất một content tiếng Anh ở trạng thái `PUBLISHED` và content đó có audio hợp lệ. Đây là quy tắc nghiệp vụ của bản thiết kế hiện tại, không chỉ là điều kiện hiển thị trên giao diện.
