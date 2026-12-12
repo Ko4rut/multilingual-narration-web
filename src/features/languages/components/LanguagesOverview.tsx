@@ -36,6 +36,8 @@ export function LanguageOverview() {
     feedback,
     openCreateSheet,
     openViewSheet,
+    openEditSheet,
+    editSelectedLanguage,
     handleSheetOpenChange,
     handleSubmit,
   } = useLanguages();
@@ -101,8 +103,10 @@ export function LanguageOverview() {
           </div>
         )}
         {!isLoading && <LanguagesTable
+          isBusy={isSaving || errorMessage !== null}
           languages={languages}
           onViewLanguage={openViewSheet}
+          onEditLanguage={openEditSheet}
         />}
       </PageLayoutContent>
 
@@ -115,6 +119,7 @@ export function LanguageOverview() {
         errorMessage={formError}
         onOpenChange={handleSheetOpenChange}
         onSubmit={handleSubmit}
+        onEdit={editSelectedLanguage}
       />
     </PageLayout>
   );

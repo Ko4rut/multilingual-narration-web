@@ -26,8 +26,10 @@ export interface LanguagesOverviewSummary {
 
 /** Thuộc tính bảng ngôn ngữ và các hành động trên từng bản ghi. */
 export interface LanguagesTableProps {
+  isBusy: boolean;
   languages: readonly Language[];
   onViewLanguage: (language: Language) => void;
+  onEditLanguage: (language: Language) => void;
 }
 
 /** Thuộc tính Badge thể hiện trạng thái hỗ trợ ngôn ngữ. */
@@ -44,4 +46,5 @@ export interface LanguageFormSheetProps {
   errorMessage: string | null;
   onOpenChange: (open: boolean) => void;
   onSubmit: (formData: FormData) => void;
+  onEdit: () => void;
 }

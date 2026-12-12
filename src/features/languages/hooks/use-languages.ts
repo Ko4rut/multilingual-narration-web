@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { FeatureFormMode } from "@/types/shared/feature-form.types";
-import { createLanguageAction, loadLanguages } from "../actions";
+import { createLanguageAction, loadLanguages, updateLanguageAction } from "../actions";
 import type { Language } from "../types/language.types";
 import {
   createLanguagesOverviewSummary,
@@ -13,7 +13,7 @@ import {
   parseLanguageStatus,
 } from "../utils/language.utils";
 
-/** Điều phối dữ liệu API và các luồng thêm và xem ngôn ngữ. */
+/** Điều phối dữ liệu API và các luồng thêm, xem và sửa ngôn ngữ. */
 export function useLanguages() {
   const [languages, setLanguages] = useState<Language[]>([]);
   const [isLoading, setLoading] = useState(true);
@@ -49,6 +49,14 @@ export function useLanguages() {
     setReloadVersion(function increment(value) { return value + 1; });
   }
 
+  function replaceLanguage(record: Language) {
+    setLanguages(function replace(records) {
+      return records.map(function update(candidate) {
+        if (candidate.id === record.id) return record;
+        return candidate;
+      });
+    });
+  }
   const [sheetMode, setSheetMode] = useState<FeatureFormMode>("create");
   const [selectedLanguageId, setSelectedLanguageId] = useState<string | null>(
     null,
@@ -81,6 +89,22 @@ export function useLanguages() {
     setFormError(null);
   }
 
+  function openEditSheet(language: Language) {
+    if (saving.current) return;
+    setSelectedLanguageId(language.id);
+    setSheetMode("edit");
+    setSheetOpen(true);
+    setFormError(null);
+    setFeedback(null);
+  }
+
+  function editSelectedLanguage() {
+    if (saving.current || !selectedLanguage) {
+      return;
+    }
+    setSheetMode("edit");
+  }
+
   function handleSheetOpenChange(open: boolean) {
     if (saving.current) return;
     setSheetOpen(open);
@@ -91,9 +115,12 @@ export function useLanguages() {
   }
 
   async function handleSubmit(formData: FormData) {
-    if (saving.current || isLoading || sheetMode !== "create") return;
+    if (saving.current || isLoading || sheetMode === "view") return;
     const languageName = getLanguageFormValue(formData, "language_name");
-    const languageCode = normalizeLanguageCode(getLanguageFormValue(formData, "language_code"));
+    let languageCode = normalizeLanguageCode(getLanguageFormValue(formData, "language_code"));
+    if (sheetMode === "edit" && selectedLanguage) {
+      languageCode = selectedLanguage.language_code;
+    }
     const languageStatus = parseLanguageStatus(
       getLanguageFormValue(formData, "language_status"),
     );
@@ -140,6 +167,18 @@ export function useLanguages() {
           });
         });
         setFeedback("Language created successfully.");
+      } else {
+        if (!selectedLanguage) return;
+        const result = await updateLanguageAction(selectedLanguage.id, {
+          language_name: languageName,
+          language_status: languageStatus,
+        });
+        if (result.data === null) {
+          setFormError(result.error);
+          return;
+        }
+        replaceLanguage(result.data);
+        setFeedback("Language updated successfully.");
       }
       setSheetOpen(false);
       setSelectedLanguageId(null);
@@ -165,6 +204,8 @@ export function useLanguages() {
     feedback,
     openCreateSheet,
     openViewSheet,
+    openEditSheet,
+    editSelectedLanguage,
     handleSheetOpenChange,
     handleSubmit,
   };

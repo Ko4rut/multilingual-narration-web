@@ -19,6 +19,7 @@ export function LanguageFormSheet({
   errorMessage,
   onOpenChange,
   onSubmit,
+  onEdit,
   isSaving,
 }: LanguageFormSheetProps) {
   const { t, description, statusOptions } = useLanguageFormSheet(mode);
@@ -32,11 +33,14 @@ export function LanguageFormSheet({
       entityLabel={t("Language")}
       description={description}
       onSubmit={onSubmit}
+      canEdit={isViewMode}
+      onEdit={onEdit}
       footer={
         <div className="flex w-full justify-end gap-2">
           <Button type="button" variant="outline" disabled={isSaving} onClick={function close() { onOpenChange(false); }}>
             {t("Close")}
           </Button>
+          {isViewMode && <Button type="button" onClick={onEdit}>{t("Edit")}</Button>}
           {!isViewMode && (
             <Button type="submit" disabled={isSaving}>
               {isSaving && t("Saving language...")}
@@ -76,7 +80,7 @@ export function LanguageFormSheet({
           autoCapitalize="none"
           spellCheck={false}
           className="font-mono lowercase"
-          disabled={isViewMode || isSaving}
+          disabled={isViewMode || isSaving || mode === "edit"}
           required
         />
       </FormField>

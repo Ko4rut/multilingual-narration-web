@@ -32,6 +32,8 @@ import { LanguageStatusBadge } from "./LanguageStatusBadge";
 export function LanguagesTable({
   languages,
   onViewLanguage,
+  onEditLanguage,
+  isBusy,
 }: LanguagesTableProps) {
   const { t } = usePreferences();
   const columns: readonly DataTableColumn<Language>[] = [
@@ -119,6 +121,9 @@ export function LanguagesTable({
           <MoreMenu
             onView={function handleView() {
               onViewLanguage(language);
+            }}
+            onEdit={function handleEdit() {
+              if (!isBusy) onEditLanguage(language);
             }}
           />
         );
