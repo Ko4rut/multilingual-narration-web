@@ -1,4 +1,6 @@
 export const vi: Record<string, string> = {
+  "You do not have permission to perform this language action.": "Bạn không có quyền thực hiện thao tác ngôn ngữ này.",
+  "Invalid language data. Check the name, ISO 639-1/2 code and status.": "Dữ liệu ngôn ngữ không hợp lệ. Kiểm tra tên, mã ISO 639-1/2 và trạng thái.",
   "No listening data for this period.": "Không có dữ liệu nghe trong kỳ này.",
   "Hourly listening activity": "Hoạt động nghe theo giờ",
   "Listening activity by weekday and hour": "Hoạt động nghe theo thứ và giờ",
