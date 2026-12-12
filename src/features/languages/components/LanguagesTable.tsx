@@ -32,8 +32,6 @@ import { LanguageStatusBadge } from "./LanguageStatusBadge";
 export function LanguagesTable({
   languages,
   onViewLanguage,
-  onEditLanguage,
-  onToggleStatus,
 }: LanguagesTableProps) {
   const { t } = usePreferences();
   const columns: readonly DataTableColumn<Language>[] = [
@@ -100,10 +98,8 @@ export function LanguagesTable({
         return (
           <div className="flex min-w-44 items-center gap-3">
             <Switch
+              disabled
               checked={isSupported}
-              onCheckedChange={function handleStatusChange() {
-                onToggleStatus(language);
-              }}
               aria-label={`${t("Toggle status")}: ${t(language.language_name)}`}
             />
             <span className="text-xs text-muted-foreground">
@@ -123,9 +119,6 @@ export function LanguagesTable({
           <MoreMenu
             onView={function handleView() {
               onViewLanguage(language);
-            }}
-            onEdit={function handleEdit() {
-              onEditLanguage(language);
             }}
           />
         );

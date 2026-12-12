@@ -23,24 +23,19 @@ import { LanguagesTable } from "./LanguagesTable";
 export function LanguageOverview() {
   const { t, locale } = usePreferences();
   const {
+    isLoading,
+    errorMessage,
+    reload,
     languages,
     overviewSummary,
     selectedLanguage,
-    sheetMode,
     isSheetOpen,
-    formError,
-    feedback,
-    openCreateSheet,
     openViewSheet,
-    openEditSheet,
-    editSelectedLanguage,
     handleSheetOpenChange,
-    handleToggleStatus,
-    handleSubmit,
   } = useLanguages();
   let sheetKey = "create";
   if (selectedLanguage) {
-    sheetKey = `${sheetMode}-${selectedLanguage.id}`;
+    sheetKey = selectedLanguage.id;
   }
 
   return (
@@ -49,9 +44,6 @@ export function LanguageOverview() {
         title="Language Management"
         description="Manage supported languages for narration content"
       >
-        <Button type="button" onClick={openCreateSheet}>
-          {t("Add Language")}
-        </Button>
       </PageLayoutHeader>
 
       <PageLayoutOverview aria-label={t("Language overview")}>
@@ -83,30 +75,29 @@ export function LanguageOverview() {
         />
       </PageLayoutOverview>
 
-      {feedback && (
-        <p role="status" className="text-xs text-success">
-          {t(feedback)}
-        </p>
-      )}
-
       <PageLayoutContent>
-        <LanguagesTable
+        {isLoading && <p role="status">{t("Loading languages...")}</p>}
+        {errorMessage && (
+          <div role="alert">
+            <p>{t(errorMessage)}</p>
+            <Button type="button" variant="outline" onClick={reload} disabled={isLoading}>
+              {t("Retry")}
+            </Button>
+          </div>
+        )}
+        {!isLoading && <LanguagesTable
           languages={languages}
           onViewLanguage={openViewSheet}
-          onEditLanguage={openEditSheet}
-          onToggleStatus={handleToggleStatus}
-        />
+        />}
       </PageLayoutContent>
 
       <LanguageFormSheet
         key={sheetKey}
         open={isSheetOpen}
-        mode={sheetMode}
+        mode="view"
         language={selectedLanguage}
-        errorMessage={formError}
+        errorMessage={null}
         onOpenChange={handleSheetOpenChange}
-        onSubmit={handleSubmit}
-        onEdit={editSelectedLanguage}
       />
     </PageLayout>
   );

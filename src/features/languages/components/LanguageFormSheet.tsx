@@ -17,8 +17,6 @@ export function LanguageFormSheet({
   language,
   errorMessage,
   onOpenChange,
-  onSubmit,
-  onEdit,
 }: LanguageFormSheetProps) {
   const { t, description, statusOptions } = useLanguageFormSheet(mode);
   const isViewMode = mode === "view";
@@ -30,9 +28,6 @@ export function LanguageFormSheet({
       mode={mode}
       entityLabel={t("Language")}
       description={description}
-      onSubmit={onSubmit}
-      canEdit={isViewMode}
-      onEdit={onEdit}
     >
       <FormField label={t("Language name")} htmlFor="language-name" required>
         <Input

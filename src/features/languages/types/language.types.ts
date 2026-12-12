@@ -28,8 +28,6 @@ export interface LanguagesOverviewSummary {
 export interface LanguagesTableProps {
   languages: readonly Language[];
   onViewLanguage: (language: Language) => void;
-  onEditLanguage: (language: Language) => void;
-  onToggleStatus: (language: Language) => void;
 }
 
 /** Thuộc tính Badge thể hiện trạng thái hỗ trợ ngôn ngữ. */
@@ -44,6 +42,4 @@ export interface LanguageFormSheetProps {
   language: Language | null;
   errorMessage: string | null;
   onOpenChange: (open: boolean) => void;
-  onSubmit: (formData: FormData) => void;
-  onEdit: () => void;
 }
