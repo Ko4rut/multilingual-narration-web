@@ -13,6 +13,9 @@ export interface Language {
   language_status: LanguageStatus;
 }
 
+export type LanguageCreatePayload = Omit<Language, "id">;
+export type LanguageUpdatePayload = Partial<Pick<Language, "language_name" | "language_status">>;
+
 /** Các chỉ số tổng hợp hiển thị ở đầu trang quản lý ngôn ngữ. */
 export interface LanguagesOverviewSummary {
   totalLanguages: number;
