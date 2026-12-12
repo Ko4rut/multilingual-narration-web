@@ -24,18 +24,24 @@ export function LanguageOverview() {
   const { t, locale } = usePreferences();
   const {
     isLoading,
+    isSaving,
     errorMessage,
     reload,
     languages,
     overviewSummary,
     selectedLanguage,
+    sheetMode,
     isSheetOpen,
+    formError,
+    feedback,
+    openCreateSheet,
     openViewSheet,
     handleSheetOpenChange,
+    handleSubmit,
   } = useLanguages();
   let sheetKey = "create";
   if (selectedLanguage) {
-    sheetKey = selectedLanguage.id;
+    sheetKey = `${sheetMode}-${selectedLanguage.id}`;
   }
 
   return (
@@ -44,6 +50,9 @@ export function LanguageOverview() {
         title="Language Management"
         description="Manage supported languages for narration content"
       >
+        <Button type="button" onClick={openCreateSheet} disabled={isLoading || isSaving || errorMessage !== null}>
+          {t("Add Language")}
+        </Button>
       </PageLayoutHeader>
 
       <PageLayoutOverview aria-label={t("Language overview")}>
@@ -75,12 +84,18 @@ export function LanguageOverview() {
         />
       </PageLayoutOverview>
 
+      {feedback && (
+        <p role="status" className="text-xs text-success">
+          {t(feedback)}
+        </p>
+      )}
+
       <PageLayoutContent>
         {isLoading && <p role="status">{t("Loading languages...")}</p>}
         {errorMessage && (
           <div role="alert">
             <p>{t(errorMessage)}</p>
-            <Button type="button" variant="outline" onClick={reload} disabled={isLoading}>
+            <Button type="button" variant="outline" onClick={reload} disabled={isLoading || isSaving}>
               {t("Retry")}
             </Button>
           </div>
@@ -92,12 +107,14 @@ export function LanguageOverview() {
       </PageLayoutContent>
 
       <LanguageFormSheet
+        isSaving={isSaving}
         key={sheetKey}
         open={isSheetOpen}
-        mode="view"
+        mode={sheetMode}
         language={selectedLanguage}
-        errorMessage={null}
+        errorMessage={formError}
         onOpenChange={handleSheetOpenChange}
+        onSubmit={handleSubmit}
       />
     </PageLayout>
   );

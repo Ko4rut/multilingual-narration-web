@@ -37,9 +37,11 @@ export interface LanguageStatusBadgeProps {
 
 /** Thuộc tính Sheet dùng để thêm, xem và chỉnh sửa ngôn ngữ. */
 export interface LanguageFormSheetProps {
+  isSaving: boolean;
   open: boolean;
   mode: FeatureFormMode;
   language: Language | null;
   errorMessage: string | null;
   onOpenChange: (open: boolean) => void;
+  onSubmit: (formData: FormData) => void;
 }

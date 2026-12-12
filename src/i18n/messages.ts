@@ -1,6 +1,10 @@
 export const vi: Record<string, string> = {
   "Loading languages...": "Đang tải ngôn ngữ...",
+  "Saving language...": "Đang lưu ngôn ngữ...",
+  "Language created successfully.": "Đã tạo ngôn ngữ.",
   "Unable to load languages.": "Không thể tải danh sách ngôn ngữ.",
+  "Unable to create language.": "Không thể tạo ngôn ngữ.",
+  "Unable to save language.": "Không thể lưu ngôn ngữ.",
   "You do not have permission to perform this language action.": "Bạn không có quyền thực hiện thao tác ngôn ngữ này.",
   "Invalid language data. Check the name, ISO 639-1/2 code and status.": "Dữ liệu ngôn ngữ không hợp lệ. Kiểm tra tên, mã ISO 639-1/2 và trạng thái.",
   "No listening data for this period.": "Không có dữ liệu nghe trong kỳ này.",

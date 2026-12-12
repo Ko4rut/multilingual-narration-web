@@ -1,16 +1,26 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import { loadLanguages } from "../actions";
+import { useEffect, useMemo, useRef, useState } from "react";
+import type { FeatureFormMode } from "@/types/shared/feature-form.types";
+import { createLanguageAction, loadLanguages } from "../actions";
 import type { Language } from "../types/language.types";
-import { createLanguagesOverviewSummary } from "../utils/language.utils";
+import {
+  createLanguagesOverviewSummary,
+  getLanguageFormValue,
+  hasDuplicateLanguage,
+  isValidLanguageCode,
+  normalizeLanguageCode,
+  parseLanguageStatus,
+} from "../utils/language.utils";
 
-/** Điều phối dữ liệu API và các luồng xem ngôn ngữ. */
+/** Điều phối dữ liệu API và các luồng thêm và xem ngôn ngữ. */
 export function useLanguages() {
   const [languages, setLanguages] = useState<Language[]>([]);
   const [isLoading, setLoading] = useState(true);
+  const [isSaving, setSaving] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [reloadVersion, setReloadVersion] = useState(0);
+  const saving = useRef(false);
 
   useEffect(function loadLanguageRecords() {
     let active = true;
@@ -39,10 +49,13 @@ export function useLanguages() {
     setReloadVersion(function increment(value) { return value + 1; });
   }
 
+  const [sheetMode, setSheetMode] = useState<FeatureFormMode>("create");
   const [selectedLanguageId, setSelectedLanguageId] = useState<string | null>(
     null,
   );
   const [isSheetOpen, setSheetOpen] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
+  const [feedback, setFeedback] = useState<string | null>(null);
   const selectedLanguage =
     languages.find(function findSelectedLanguage(language) {
       return language.id === selectedLanguageId;
@@ -51,27 +64,108 @@ export function useLanguages() {
     return createLanguagesOverviewSummary(languages);
   }, [languages]);
 
-  function openViewSheet(language: Language) {
-    setSelectedLanguageId(language.id);
+  function openCreateSheet() {
+    if (saving.current) return;
+    setSelectedLanguageId(null);
+    setSheetMode("create");
     setSheetOpen(true);
+    setFormError(null);
+    setFeedback(null);
+  }
+
+  function openViewSheet(language: Language) {
+    if (saving.current) return;
+    setSelectedLanguageId(language.id);
+    setSheetMode("view");
+    setSheetOpen(true);
+    setFormError(null);
   }
 
   function handleSheetOpenChange(open: boolean) {
+    if (saving.current) return;
     setSheetOpen(open);
     if (!open) {
       setSelectedLanguageId(null);
+      setFormError(null);
+    }
+  }
+
+  async function handleSubmit(formData: FormData) {
+    if (saving.current || isLoading || sheetMode !== "create") return;
+    const languageName = getLanguageFormValue(formData, "language_name");
+    const languageCode = normalizeLanguageCode(getLanguageFormValue(formData, "language_code"));
+    const languageStatus = parseLanguageStatus(
+      getLanguageFormValue(formData, "language_status"),
+    );
+
+    if (!languageName || !languageCode) {
+      setFormError("Complete all required language fields.");
+      return;
+    }
+    if (!isValidLanguageCode(languageCode)) {
+      setFormError("Language code must use 2 or 3 lowercase letters.");
+      return;
+    }
+    if (
+      hasDuplicateLanguage(
+        languages,
+        selectedLanguage?.id ?? null,
+        languageCode,
+        languageName,
+      )
+    ) {
+      setFormError("Language code and name must be unique.");
+      return;
+    }
+
+    saving.current = true;
+    setSaving(true);
+    setFormError(null);
+    setFeedback(null);
+    try {
+      if (sheetMode === "create") {
+        const result = await createLanguageAction({
+          language_code: languageCode,
+          language_name: languageName,
+          language_status: languageStatus,
+        });
+        if (result.data === null) {
+          setFormError(result.error);
+          return;
+        }
+        const record = result.data;
+        setLanguages(function add(records) {
+          return [...records, record].sort(function byId(left, right) {
+            return left.id.localeCompare(right.id);
+          });
+        });
+        setFeedback("Language created successfully.");
+      }
+      setSheetOpen(false);
+      setSelectedLanguageId(null);
+    } catch {
+      setFormError("Unable to save language.");
+    } finally {
+      saving.current = false;
+      setSaving(false);
     }
   }
 
   return {
     isLoading,
+    isSaving,
     errorMessage,
     reload,
     languages,
     overviewSummary,
     selectedLanguage,
+    sheetMode,
     isSheetOpen,
+    formError,
+    feedback,
+    openCreateSheet,
     openViewSheet,
     handleSheetOpenChange,
+    handleSubmit,
   };
 }
