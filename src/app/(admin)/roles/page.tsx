@@ -5,6 +5,6 @@ import { requirePermission } from "@/features/auth/current-user";
 export const metadata: Metadata = { title: "Role-Based Access Control" };
 
 export default async function Page() {
-  await requirePermission("User Management", "read");
+  await requirePermission("Access Control", "read");
   return <RolesOverview />;
 }

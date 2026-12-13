@@ -1,5 +1,11 @@
 import { api, bearerAuthorization } from "@/service/api";
-import type { Permission, Role, RoleCreatePayload } from "../types/role.types";
+import type {
+  ManagementFunction,
+  Permission,
+  Role,
+  RoleAction,
+  RoleCreatePayload,
+} from "../types/role.types";
 
 export async function getRoles(accessToken: string) {
   const response = await api.get<Role[]>("/roles", {
@@ -12,6 +18,21 @@ export async function getPermissions(accessToken: string) {
   const response = await api.get<Permission[]>("/roles/permissions", {
     headers: bearerAuthorization(accessToken),
   });
+  return response.data;
+}
+
+export async function getActions(accessToken: string) {
+  const response = await api.get<RoleAction[]>("/roles/actions", {
+    headers: bearerAuthorization(accessToken),
+  });
+  return response.data;
+}
+
+export async function getManagementFunctions(accessToken: string) {
+  const response = await api.get<ManagementFunction[]>(
+    "/roles/management-functions",
+    { headers: bearerAuthorization(accessToken) },
+  );
   return response.data;
 }
 

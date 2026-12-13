@@ -7,9 +7,13 @@ import {
   loadRoleManagement,
   updateRolePermissionsAction,
 } from "../actions";
-import { MOCK_ACTIONS } from "../mocks/actions.mock";
-import { MOCK_MANAGEMENT_FUNCTIONS } from "../mocks/management-functions.mock";
-import type { Permission, Role, RolePermission } from "../types/role.types";
+import type {
+  ManagementFunction,
+  Permission,
+  Role,
+  RoleAction,
+  RolePermission,
+} from "../types/role.types";
 import {
   createPermissionMatrixRows,
   createRoleDirectoryItems,
@@ -18,6 +22,8 @@ import {
 
 export function useRoles() {
   const [roles, setRoles] = useState<Role[]>([]);
+  const [actions, setActions] = useState<RoleAction[]>([]);
+  const [managementFunctions, setManagementFunctions] = useState<ManagementFunction[]>([]);
   const [permissions, setPermissions] = useState<Permission[]>([]);
   const [rolePermissions, setRolePermissions] = useState<RolePermission[]>([]);
   const [users, setUsers] = useState<ManagerUser[]>([]);
@@ -44,6 +50,8 @@ export function useRoles() {
         return;
       }
       setRoles(result.data.roles);
+      setActions(result.data.actions);
+      setManagementFunctions(result.data.managementFunctions);
       setPermissions(result.data.permissions);
       setRolePermissions(result.data.rolePermissions);
       setUsers(result.data.users);
@@ -71,12 +79,12 @@ export function useRoles() {
       return createPermissionMatrixRows(
         selectedRole.id,
         rolePermissions,
-        MOCK_MANAGEMENT_FUNCTIONS,
-        MOCK_ACTIONS,
+        managementFunctions,
+        actions,
         permissions,
       );
     },
-    [permissions, rolePermissions, selectedRole],
+    [actions, managementFunctions, permissions, rolePermissions, selectedRole],
   );
 
   function handleSelectRole(roleId: string) {
@@ -143,7 +151,7 @@ export function useRoles() {
   }
 
   return {
-    actions: MOCK_ACTIONS,
+    actions,
     selectedRole,
     selectedRoleId,
     directoryItems,

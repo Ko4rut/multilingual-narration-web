@@ -25,6 +25,7 @@ export interface RoleAction {
 export interface ManagementFunction {
   id: string;
   name: string;
+  description: string | null;
 }
 
 /** Quyền kết hợp một chức năng quản trị với một hành động. */
@@ -87,6 +88,8 @@ export interface RoleFormSheetProps {
 
 export interface RoleManagementData {
   roles: Role[];
+  actions: RoleAction[];
+  managementFunctions: ManagementFunction[];
   permissions: Permission[];
   rolePermissions: RolePermission[];
   users: import("@/features/users/types/user.types").ManagerUser[];
