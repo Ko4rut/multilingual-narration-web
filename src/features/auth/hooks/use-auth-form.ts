@@ -73,6 +73,7 @@ export function useAuthForm(
     pending,
     notification,
     togglePassword,
+    loginAction,
     onSubmit: form.handleSubmit(handleSubmit),
   };
 }
