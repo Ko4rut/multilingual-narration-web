@@ -27,6 +27,10 @@ export function LanguageOverview() {
   const canCreate = can("Language Management", "create");
   const canUpdate = can("Language Management", "update");
   const {
+    isLoading,
+    isSaving,
+    errorMessage,
+    reload,
     languages,
     overviewSummary,
     selectedLanguage,
@@ -96,7 +100,17 @@ export function LanguageOverview() {
       )}
 
       <PageLayoutContent>
-        <LanguagesTable
+        {isLoading && <p role="status">{t("Loading languages...")}</p>}
+        {errorMessage && (
+          <div role="alert">
+            <p>{t(errorMessage)}</p>
+            <Button type="button" variant="outline" onClick={reload} disabled={isLoading || isSaving}>
+              {t("Retry")}
+            </Button>
+          </div>
+        )}
+        {!isLoading && <LanguagesTable
+          isBusy={isSaving || errorMessage !== null}
           languages={languages}
           onViewLanguage={openViewSheet}
           onEditLanguage={openEditSheet}
@@ -106,6 +120,7 @@ export function LanguageOverview() {
       </PageLayoutContent>
 
       <LanguageFormSheet
+        isSaving={isSaving}
         key={sheetKey}
         open={isSheetOpen}
         mode={sheetMode}

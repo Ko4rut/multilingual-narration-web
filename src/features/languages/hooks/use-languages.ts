@@ -1,12 +1,11 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { FeatureFormMode } from "@/types/shared/feature-form.types";
 import { LANGUAGE_STATUS } from "../constants/language.constants";
-import { MOCK_LANGUAGES } from "../mocks/languages.mock";
+import { createLanguageAction, loadLanguages, updateLanguageAction } from "../actions";
 import type { Language, LanguageStatus } from "../types/language.types";
 import {
-  createLanguageId,
   createLanguagesOverviewSummary,
   getLanguageFormValue,
   hasDuplicateLanguage,
@@ -15,13 +14,50 @@ import {
   parseLanguageStatus,
 } from "../utils/language.utils";
 
-/** Điều phối dữ liệu mẫu và các luồng thêm, xem, sửa, đổi trạng thái ngôn ngữ. */
+/** Điều phối dữ liệu API và các luồng thêm, xem, sửa, đổi trạng thái ngôn ngữ. */
 export function useLanguages() {
-  const [languages, setLanguages] = useState<Language[]>(
-    function initializeLanguages() {
-      return [...MOCK_LANGUAGES];
-    },
-  );
+  const [languages, setLanguages] = useState<Language[]>([]);
+  const [isLoading, setLoading] = useState(true);
+  const [isSaving, setSaving] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [reloadVersion, setReloadVersion] = useState(0);
+  const saving = useRef(false);
+
+  useEffect(function loadLanguageRecords() {
+    let active = true;
+    void loadLanguages()
+      .then(function receive(result) {
+        if (!active) return;
+        if (result.data === null) {
+          setErrorMessage(result.error);
+          return;
+        }
+        setLanguages(result.data);
+        setErrorMessage(null);
+      })
+      .catch(function failed() {
+        if (active) setErrorMessage("Unable to load languages.");
+      })
+      .finally(function finished() {
+        if (active) setLoading(false);
+      });
+    return function cancel() { active = false; };
+  }, [reloadVersion]);
+
+  function reload() {
+    setLoading(true);
+    setErrorMessage(null);
+    setReloadVersion(function increment(value) { return value + 1; });
+  }
+
+  function replaceLanguage(record: Language) {
+    setLanguages(function replace(records) {
+      return records.map(function update(candidate) {
+        if (candidate.id === record.id) return record;
+        return candidate;
+      });
+    });
+  }
   const [sheetMode, setSheetMode] = useState<FeatureFormMode>("create");
   const [selectedLanguageId, setSelectedLanguageId] = useState<string | null>(
     null,
@@ -38,6 +74,7 @@ export function useLanguages() {
   }, [languages]);
 
   function openCreateSheet() {
+    if (saving.current) return;
     setSelectedLanguageId(null);
     setSheetMode("create");
     setSheetOpen(true);
@@ -46,6 +83,7 @@ export function useLanguages() {
   }
 
   function openViewSheet(language: Language) {
+    if (saving.current) return;
     setSelectedLanguageId(language.id);
     setSheetMode("view");
     setSheetOpen(true);
@@ -53,6 +91,7 @@ export function useLanguages() {
   }
 
   function openEditSheet(language: Language) {
+    if (saving.current) return;
     setSelectedLanguageId(language.id);
     setSheetMode("edit");
     setSheetOpen(true);
@@ -61,13 +100,14 @@ export function useLanguages() {
   }
 
   function editSelectedLanguage() {
-    if (!selectedLanguage) {
+    if (saving.current || !selectedLanguage) {
       return;
     }
     setSheetMode("edit");
   }
 
   function handleSheetOpenChange(open: boolean) {
+    if (saving.current) return;
     setSheetOpen(open);
     if (!open) {
       setSelectedLanguageId(null);
@@ -75,7 +115,8 @@ export function useLanguages() {
     }
   }
 
-  function handleToggleStatus(language: Language) {
+  async function handleToggleStatus(language: Language) {
+    if (saving.current || isLoading) return;
     let nextStatus: LanguageStatus = LANGUAGE_STATUS.SUPPORTED;
     let nextFeedback = "Language support enabled for new content.";
     if (language.language_status === LANGUAGE_STATUS.SUPPORTED) {
@@ -83,22 +124,33 @@ export function useLanguages() {
       nextFeedback = "Language support paused; historical data was preserved.";
     }
 
-    setLanguages(function updateLanguages(currentLanguages) {
-      return currentLanguages.map(function updateLanguage(candidate) {
-        if (candidate.id !== language.id) {
-          return candidate;
-        }
-        return { ...candidate, language_status: nextStatus };
-      });
-    });
-    setFeedback(nextFeedback);
+    saving.current = true;
+    setSaving(true);
+    setFeedback(null);
+    setErrorMessage(null);
+    try {
+      const result = await updateLanguageAction(language.id, { language_status: nextStatus });
+      if (result.data === null) {
+        setErrorMessage(result.error);
+        return;
+      }
+      replaceLanguage(result.data);
+      setFeedback(nextFeedback);
+    } catch {
+      setErrorMessage("Unable to update language.");
+    } finally {
+      saving.current = false;
+      setSaving(false);
+    }
   }
 
-  function handleSubmit(formData: FormData) {
+  async function handleSubmit(formData: FormData) {
+    if (saving.current || isLoading || sheetMode === "view") return;
     const languageName = getLanguageFormValue(formData, "language_name");
-    const languageCode = normalizeLanguageCode(
-      getLanguageFormValue(formData, "language_code"),
-    );
+    let languageCode = normalizeLanguageCode(getLanguageFormValue(formData, "language_code"));
+    if (sheetMode === "edit" && selectedLanguage) {
+      languageCode = selectedLanguage.language_code;
+    }
     const languageStatus = parseLanguageStatus(
       getLanguageFormValue(formData, "language_status"),
     );
@@ -123,44 +175,56 @@ export function useLanguages() {
       return;
     }
 
-    if (sheetMode === "create") {
-      setLanguages(function addLanguage(currentLanguages) {
-        const language: Language = {
-          id: createLanguageId(currentLanguages, languageCode),
-          language_code: languageCode,
-          language_name: languageName,
-          language_status: languageStatus,
-        };
-        return [language, ...currentLanguages];
-      });
-      setSheetOpen(false);
-      setFormError(null);
-      setFeedback("Language created in demo data.");
-      return;
-    }
-
-    if (!selectedLanguage) {
-      return;
-    }
-    setLanguages(function updateLanguages(currentLanguages) {
-      return currentLanguages.map(function updateLanguage(language) {
-        if (language.id !== selectedLanguage.id) {
-          return language;
-        }
-        return {
-          ...language,
-          language_code: languageCode,
-          language_name: languageName,
-          language_status: languageStatus,
-        };
-      });
-    });
-    setSheetOpen(false);
+    saving.current = true;
+    setSaving(true);
     setFormError(null);
-    setFeedback("Language updated in demo data.");
+    setFeedback(null);
+    try {
+      if (sheetMode === "create") {
+        const result = await createLanguageAction({
+          language_code: languageCode,
+          language_name: languageName,
+          language_status: languageStatus,
+        });
+        if (result.data === null) {
+          setFormError(result.error);
+          return;
+        }
+        const record = result.data;
+        setLanguages(function add(records) {
+          return [...records, record].sort(function byId(left, right) {
+            return left.id.localeCompare(right.id);
+          });
+        });
+        setFeedback("Language created successfully.");
+      } else {
+        if (!selectedLanguage) return;
+        const result = await updateLanguageAction(selectedLanguage.id, {
+          language_name: languageName,
+          language_status: languageStatus,
+        });
+        if (result.data === null) {
+          setFormError(result.error);
+          return;
+        }
+        replaceLanguage(result.data);
+        setFeedback("Language updated successfully.");
+      }
+      setSheetOpen(false);
+      setSelectedLanguageId(null);
+    } catch {
+      setFormError("Unable to save language.");
+    } finally {
+      saving.current = false;
+      setSaving(false);
+    }
   }
 
   return {
+    isLoading,
+    isSaving,
+    errorMessage,
+    reload,
     languages,
     overviewSummary,
     selectedLanguage,
