@@ -12,7 +12,7 @@ import {
   DataTableToolbarActions,
 } from "@/components/shared/DataTable";
 import { StatusBadge } from "@/components/shared/StatusBadge";
-import { usePreferences } from "@/features/settings/hooks/use-preferences";
+import { usePreferences } from "@/features/preferences/hooks/use-preferences";
 import type { DataTableColumn, DataTableFilter } from "@/types/shared/data-table.types";
 
 import type { OfflinePackage } from "../types";

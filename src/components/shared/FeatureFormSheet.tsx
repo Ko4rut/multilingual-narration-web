@@ -28,7 +28,7 @@ import {
   COMBOBOX_MATCH_TRIGGER_WIDTH_CLASS,
   FORM_COMBOBOX_DEFAULT_PLACEHOLDER,
 } from "@/constants/components";
-import { usePreferences } from "@/features/settings/hooks/use-preferences";
+import { usePreferences } from "@/features/preferences/hooks/use-preferences";
 import type {
   FeatureFormSheetProps,
   FormComboboxOption,

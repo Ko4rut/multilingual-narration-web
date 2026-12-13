@@ -2,7 +2,7 @@
 
 import type { FormEvent } from "react";
 import { useState } from "react";
-import { usePreferences } from "@/features/settings/hooks/use-preferences";
+import { usePreferences } from "@/features/preferences/hooks/use-preferences";
 import type { ChangePasswordFeedback } from "../types/profile.types";
 
 /** Điều phối trạng thái và validation của form đổi mật khẩu demo. */

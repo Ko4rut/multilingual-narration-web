@@ -1,5 +1,5 @@
 import { StatusBadge } from "@/components/shared/StatusBadge";
-import { usePreferences } from "@/features/settings/hooks/use-preferences";
+import { usePreferences } from "@/features/preferences/hooks/use-preferences";
 import { USER_STATUS, USER_STATUS_LABELS } from "../constants/user.constants";
 import type { UserStatusBadgeProps } from "../types/user.types";
 

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePreferences } from "@/features/settings/hooks/use-preferences";
+import { usePreferences } from "@/features/preferences/hooks/use-preferences";
 import type { ModulePlaceholderProps } from "@/types/shared/module-placeholder.types";
 import {
   PageLayout,

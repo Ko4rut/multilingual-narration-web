@@ -1,5 +1,5 @@
 import { StatusBadge } from "@/components/shared/StatusBadge";
-import { usePreferences } from "@/features/settings/hooks/use-preferences";
+import { usePreferences } from "@/features/preferences/hooks/use-preferences";
 import { POI_STATUS, POI_STATUS_LABELS } from "../constants/poi.constants";
 import type { PoisStatusBadgeProps } from "../types/poi.types";
 

@@ -1,5 +1,5 @@
 import { AlertCircle, Info } from "lucide-react";
-import { usePreferences } from "@/features/settings/hooks/use-preferences";
+import { usePreferences } from "@/features/preferences/hooks/use-preferences";
 import type { AuthNotification } from "../types/auth.types";
 import styles from "./AuthForm.module.css";
 

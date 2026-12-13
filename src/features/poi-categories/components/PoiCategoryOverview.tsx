@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import {
   PageLayout, PageLayoutContent, PageLayoutHeader,
 } from "@/components/shared/PageLayout";
-import { usePreferences } from "@/features/settings/hooks/use-preferences";
+import { usePreferences } from "@/features/preferences/hooks/use-preferences";
 import { usePermissions } from "@/features/auth/components/PermissionProvider";
 import { usePoiCategories } from "../hooks/use-poi-categories";
 import { PoiCategoryDeleteSheet } from "./PoiCategoryDeleteSheet";

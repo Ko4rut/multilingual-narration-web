@@ -1,4 +1,4 @@
-import { usePreferences } from "@/features/settings/hooks/use-preferences";
+import { usePreferences } from "@/features/preferences/hooks/use-preferences";
 import type { FeatureFormMode } from "@/types/shared/feature-form.types";
 import { LANGUAGE_STATUS_OPTIONS } from "../constants/language.constants";
 

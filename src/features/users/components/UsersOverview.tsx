@@ -9,7 +9,7 @@ import {
   PageLayoutStat,
 } from "@/components/shared/PageLayout";
 import { Button } from "@/components/ui/button";
-import { usePreferences } from "@/features/settings/hooks/use-preferences";
+import { usePreferences } from "@/features/preferences/hooks/use-preferences";
 import { usePermissions } from "@/features/auth/components/PermissionProvider";
 import { useUsers } from "../hooks/use-users";
 import { UserFormSheet } from "./UserFormSheet";

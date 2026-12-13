@@ -9,7 +9,7 @@ import {
   DataTableToolbar,
 } from "@/components/shared/DataTable";
 import { MoreMenu } from "@/components/shared/MoreMenu";
-import { usePreferences } from "@/features/settings/hooks/use-preferences";
+import { usePreferences } from "@/features/preferences/hooks/use-preferences";
 import { usePermissions } from "@/features/auth/components/PermissionProvider";
 import type { DataTableColumn } from "@/types/shared/data-table.types";
 import type { PoiCategoriesTableProps, PoiCategory } from "../types/poi-category.types";

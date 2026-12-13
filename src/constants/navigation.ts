@@ -6,7 +6,6 @@ import {
   Map,
   MapPin,
   Package,
-  Settings,
   ShieldCheck,
   Tags,
   Users,
@@ -29,7 +28,6 @@ export const navigation = [
   ] },
   { label: "System", items: [
     { href: "/users", label: "User Management", glyph: Users, permission: ["User Management", "read"] },
-    { href: "/roles", label: "Access Control", glyph: ShieldCheck, permission: ["User Management", "read"] },
+    { href: "/roles", label: "Access Control", glyph: ShieldCheck, permission: ["Access Control", "read"] },
   ] },
-  { label: "Settings", items: [{ href: "/settings", label: "General Settings", glyph: Settings }] },
 ] as const;

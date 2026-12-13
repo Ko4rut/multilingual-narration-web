@@ -30,7 +30,7 @@ import { navigation } from "@/constants/navigation";
 import { logout } from "@/features/auth/actions";
 import { getUserInitials } from "@/features/auth/utils/auth-user.utils";
 import type { AuthenticatedUser } from "@/features/auth/types/auth.types";
-import { usePreferences } from "@/features/settings/hooks/use-preferences";
+import { usePreferences } from "@/features/preferences/hooks/use-preferences";
 import { useSidebarNavigation } from "@/hooks/use-sidebar-navigation";
 import type { SidebarNavigationItemProps } from "@/types/layout/sidebar.types";
 import { usePermissions } from "@/features/auth/components/PermissionProvider";

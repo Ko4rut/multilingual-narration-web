@@ -4,7 +4,7 @@ import { FeatureFormSheet, FormField } from "@/components/shared/FeatureFormShee
 import { Button } from "@/components/ui/button";
 import { usePermissions } from "@/features/auth/components/PermissionProvider";
 import { Input } from "@/components/ui/input";
-import { usePreferences } from "@/features/settings/hooks/use-preferences";
+import { usePreferences } from "@/features/preferences/hooks/use-preferences";
 import type { PoiCategoryFormSheetProps } from "../types/poi-category.types";
 
 /** Shared create/view/edit sheet. Category code is immutable after creation. */

@@ -12,7 +12,7 @@ import {
 } from "@/components/shared/DataTable";
 import { MoreMenu } from "@/components/shared/MoreMenu";
 import { Switch } from "@/components/ui/switch";
-import { usePreferences } from "@/features/settings/hooks/use-preferences";
+import { usePreferences } from "@/features/preferences/hooks/use-preferences";
 import type {
   DataTableColumn,
   DataTableFilter,

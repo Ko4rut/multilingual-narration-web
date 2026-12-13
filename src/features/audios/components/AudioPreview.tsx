@@ -3,7 +3,7 @@
 import { ExternalLink, Music2, RotateCcw, RotateCw } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { usePreferences } from "@/features/settings/hooks/use-preferences";
+import { usePreferences } from "@/features/preferences/hooks/use-preferences";
 import { useAudioPreview } from "../hooks/use-audio-preview";
 import type {
   AudioPoiContent,

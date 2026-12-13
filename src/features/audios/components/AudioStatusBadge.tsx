@@ -1,5 +1,5 @@
 import { StatusBadge } from "@/components/shared/StatusBadge";
-import { usePreferences } from "@/features/settings/hooks/use-preferences";
+import { usePreferences } from "@/features/preferences/hooks/use-preferences";
 import {
   AUDIO_SOURCE_TYPE,
   AUDIO_SOURCE_TYPE_LABELS,

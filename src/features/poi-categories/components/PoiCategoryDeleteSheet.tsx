@@ -12,7 +12,7 @@ import {
   SheetHeader,
   SheetTitle,
 } from "@/components/ui/sheet";
-import { usePreferences } from "@/features/settings/hooks/use-preferences";
+import { usePreferences } from "@/features/preferences/hooks/use-preferences";
 import type { PoiCategoryDeleteSheetProps } from "../types/poi-category.types";
 
 /** Requires entering the exact immutable code before a destructive request. */

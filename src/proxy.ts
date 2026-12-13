@@ -97,7 +97,6 @@ export const config = {
     "/users/:path*", 
     "/roles/:path*", 
     "/languages/:path*", 
-    "/settings/:path*", 
     "/profile/:path*"
   ],
 };

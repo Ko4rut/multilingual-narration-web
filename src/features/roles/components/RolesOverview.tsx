@@ -6,7 +6,7 @@ import {
   PageLayoutHeader,
 } from "@/components/shared/PageLayout";
 import { Button } from "@/components/ui/button";
-import { usePreferences } from "@/features/settings/hooks/use-preferences";
+import { usePreferences } from "@/features/preferences/hooks/use-preferences";
 import { usePermissions } from "@/features/auth/components/PermissionProvider";
 import { useRoles } from "../hooks/use-roles";
 import { PermissionMatrix } from "./PermissionMatrix";
@@ -16,8 +16,8 @@ import { RoleFormSheet } from "./RoleFormSheet";
 export function RolesOverview() {
   const { t } = usePreferences();
   const { can } = usePermissions();
-  const canCreate = can("User Management", "create");
-  const canUpdate = can("User Management", "update");
+  const canCreate = can("Access Control", "create");
+  const canUpdate = can("Access Control", "update");
   const {
     actions,
     selectedRole,

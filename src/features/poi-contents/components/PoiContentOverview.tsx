@@ -15,7 +15,7 @@ import {
   PageLayoutStat,
 } from "@/components/shared/PageLayout";
 import { Button } from "@/components/ui/button";
-import { usePreferences } from "@/features/settings/hooks/use-preferences";
+import { usePreferences } from "@/features/preferences/hooks/use-preferences";
 import { usePermissions } from "@/features/auth/components/PermissionProvider";
 import { usePoiContents } from "../hooks/use-poi-contents";
 import { PoiContentFormSheet } from "./PoiContentFormSheet";

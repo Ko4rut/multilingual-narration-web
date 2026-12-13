@@ -8,7 +8,7 @@ import {
   DataTableSearch,
   DataTableToolbar,
 } from "@/components/shared/DataTable";
-import { usePreferences } from "@/features/settings/hooks/use-preferences";
+import { usePreferences } from "@/features/preferences/hooks/use-preferences";
 import type { DataTableColumn } from "@/types/shared/data-table.types";
 import type { Region, RegionsTableProps } from "../types/region.types";
 
