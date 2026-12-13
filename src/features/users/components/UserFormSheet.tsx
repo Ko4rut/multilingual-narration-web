@@ -26,6 +26,7 @@ export function UserFormSheet({
   onOpenChange,
   onSubmit,
   onEdit,
+  canUpdate,
 }: UserFormSheetProps) {
   const {
     t,
@@ -65,7 +66,7 @@ export function UserFormSheet({
       entityLabel={t("User")}
       description={description}
       onSubmit={onSubmit}
-      canEdit={isViewMode}
+      canEdit={isViewMode && canUpdate}
       onEdit={onEdit}
     >
       <FormField label={t("Full name")} htmlFor="user-full-name" required>

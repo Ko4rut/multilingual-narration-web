@@ -34,6 +34,7 @@ export function LanguagesTable({
   onViewLanguage,
   onEditLanguage,
   onToggleStatus,
+  canUpdate,
 }: LanguagesTableProps) {
   const { t } = usePreferences();
   const columns: readonly DataTableColumn<Language>[] = [
@@ -101,6 +102,7 @@ export function LanguagesTable({
           <div className="flex min-w-44 items-center gap-3">
             <Switch
               checked={isSupported}
+              disabled={!canUpdate}
               onCheckedChange={function handleStatusChange() {
                 onToggleStatus(language);
               }}
@@ -119,14 +121,18 @@ export function LanguagesTable({
       headerClassName: "w-12 text-right",
       className: "w-12 text-right",
       cell: function renderActions(language) {
+        let editAction: (() => void) | undefined;
+        if (canUpdate) {
+          editAction = function handleEdit() {
+            onEditLanguage(language);
+          };
+        }
         return (
           <MoreMenu
             onView={function handleView() {
               onViewLanguage(language);
             }}
-            onEdit={function handleEdit() {
-              onEditLanguage(language);
-            }}
+            onEdit={editAction}
           />
         );
       },

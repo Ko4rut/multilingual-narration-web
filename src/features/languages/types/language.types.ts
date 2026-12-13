@@ -27,6 +27,7 @@ export interface LanguagesTableProps {
   onViewLanguage: (language: Language) => void;
   onEditLanguage: (language: Language) => void;
   onToggleStatus: (language: Language) => void;
+  canUpdate: boolean;
 }
 
 /** Thuộc tính Badge thể hiện trạng thái hỗ trợ ngôn ngữ. */
@@ -43,4 +44,5 @@ export interface LanguageFormSheetProps {
   onOpenChange: (open: boolean) => void;
   onSubmit: (formData: FormData) => void;
   onEdit: () => void;
+  canUpdate: boolean;
 }

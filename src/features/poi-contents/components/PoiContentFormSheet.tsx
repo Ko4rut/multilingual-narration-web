@@ -24,6 +24,7 @@ import {
 import { PoiContentPoiCombobox } from "./PoiContentPoiCombobox";
 import { PoiContentPublishSection } from "./PoiContentPublishSection";
 import { PoiContentWorkflowFields } from "./PoiContentWorkflowFields";
+import { usePermissions } from "@/features/auth/components/PermissionProvider";
 
 export function PoiContentFormSheet({
   open,
@@ -46,6 +47,10 @@ export function PoiContentFormSheet({
   onReject,
   onPublish,
 }: PoiContentFormSheetProps) {
+  const { can } = usePermissions();
+  const canUpdate = can("Narration Content Management", "update");
+  const canApprove = can("Narration Content Management", "approve");
+  const canPublish = can("Narration Content Management", "publish");
   const { t, languageOptions, description } =
     usePoiContentFormSheet(mode, languages);
   const defaultLanguageId = languages.find(function findEnglish(language) {
@@ -72,10 +77,13 @@ export function PoiContentFormSheet({
 
   let workflowFooter;
   if (isViewMode && content) {
-    const hasWorkflowAction = canEdit || isWaitingApproval || isApproved;
+    const hasWorkflowAction =
+      (canEdit && canUpdate) ||
+      (isWaitingApproval && canApprove) ||
+      (isApproved && canPublish);
     workflowFooter = hasWorkflowAction ? (
       <div className="flex w-full flex-wrap justify-end gap-2">
-        {canEdit && (
+        {canEdit && canUpdate && (
           <>
             <Button type="button" variant="outline" onClick={onEdit}>
               {t("Edit")}
@@ -85,7 +93,7 @@ export function PoiContentFormSheet({
             </Button>
           </>
         )}
-        {isWaitingApproval && (
+        {isWaitingApproval && canApprove && (
           <>
             <Button type="button" variant="destructive" onClick={onReject}>
               REJECT
@@ -95,7 +103,7 @@ export function PoiContentFormSheet({
             </Button>
           </>
         )}
-        {isApproved && (
+        {isApproved && canPublish && (
           <Button
             type="button"
             onClick={onPublish}
@@ -120,7 +128,7 @@ export function PoiContentFormSheet({
       entityLabel={t("Narration content")}
       description={description}
       onSubmit={onSubmit}
-      canEdit={canEdit}
+      canEdit={canEdit && canUpdate}
       onEdit={onEdit}
       footer={workflowFooter}
     >

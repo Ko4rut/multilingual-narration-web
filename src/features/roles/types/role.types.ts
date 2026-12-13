@@ -74,6 +74,7 @@ export interface PermissionMatrixProps {
   actions: readonly RoleAction[];
   rows: readonly PermissionMatrixRow[];
   onPermissionChange: (permissionId: string, checked: boolean) => void;
+  canUpdate: boolean;
 }
 
 /** Thuộc tính điều khiển sheet tạo vai trò mới. */

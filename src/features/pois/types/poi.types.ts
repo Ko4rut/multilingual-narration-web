@@ -84,6 +84,7 @@ export interface PoisTableProps {
   onCopyPoi: (poi: PointOfInterest) => void;
   regions: readonly Region[];
   categories: readonly PoiCategory[];
+  canUpdate: boolean;
 }
 
 /** Thuộc tính điều khiển sheet tạo mới, xem và chỉnh sửa POI. */
@@ -101,4 +102,5 @@ export interface PoiFormSheetProps {
   qrCodeDataUrl: string | null;
   isQrLoading: boolean;
   onDownloadQrCode: () => void;
+  canUpdate: boolean;
 }

@@ -1,4 +1,5 @@
 import { SidebarProvider } from "@/components/ui/sidebar";
+import { PermissionProvider } from "@/features/auth/components/PermissionProvider";
 import type { MainLayoutProps } from "@/types/layout/main-layout.types";
 import { MobileSidebarTrigger, Sidebar } from "./Sidebar";
 
@@ -6,6 +7,7 @@ import { MobileSidebarTrigger, Sidebar } from "./Sidebar";
 export default function MainLayout({ children, currentUser }: MainLayoutProps) {
   // Cung cấp trạng thái đóng/mở Sidebar cho tất cả component nằm bên trong.
   return (
+    <PermissionProvider permissions={currentUser.permissions}>
     <SidebarProvider className="h-svh overflow-hidden">
       {/* Cho phép người dùng bàn phím bỏ qua Sidebar và đi thẳng tới nội dung chính. */}
       <a className="skip-link" href="#main-content"> Skip to content </a>
@@ -21,5 +23,6 @@ export default function MainLayout({ children, currentUser }: MainLayoutProps) {
         {children}
       </main>
     </SidebarProvider>
+    </PermissionProvider>
   );
 }

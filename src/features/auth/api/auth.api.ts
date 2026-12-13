@@ -1,7 +1,7 @@
 import "server-only";
 
 import { api, bearerAuthorization } from "@/service/api";
-import type { AuthenticatedUser } from "../types/auth.types";
+import type { AuthenticatedUser, PermissionGrant } from "../types/auth.types";
 
 export type LoginApiResponse = {
   access_token: string;
@@ -83,8 +83,10 @@ export async function revokeAuthentication(refreshToken: string) {
 
 /** Lấy thông tin công khai của user gắn với access token hiện tại. */
 export async function getAuthenticatedUser(accessToken: string) {
-  const response = await api.get<AuthenticatedUser>("/auth/me", {
-    headers: bearerAuthorization(accessToken),
-  });
-  return response.data;
+  const headers = bearerAuthorization(accessToken);
+  const [userResponse, permissionsResponse] = await Promise.all([
+    api.get<Omit<AuthenticatedUser, "permissions">>("/auth/me", { headers }),
+    api.get<PermissionGrant[]>("/auth/me/permissions", { headers }),
+  ]);
+  return { ...userResponse.data, permissions: permissionsResponse.data };
 }

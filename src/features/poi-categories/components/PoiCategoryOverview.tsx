@@ -6,6 +6,7 @@ import {
   PageLayout, PageLayoutContent, PageLayoutHeader,
 } from "@/components/shared/PageLayout";
 import { usePreferences } from "@/features/settings/hooks/use-preferences";
+import { usePermissions } from "@/features/auth/components/PermissionProvider";
 import { usePoiCategories } from "../hooks/use-poi-categories";
 import { PoiCategoryDeleteSheet } from "./PoiCategoryDeleteSheet";
 import { PoiCategoryFormSheet } from "./PoiCategoryFormSheet";
@@ -14,6 +15,9 @@ import { PoiCategoriesTable } from "./PoiCategoriesTable";
 /** Management screen for centrally defined POI Categories. */
 export function PoiCategoryOverview() {
   const { t, locale } = usePreferences();
+  const { can } = usePermissions();
+  const canCreate = can("POI Management", "create");
+  const canDelete = can("POI Management", "delete");
   const categories = usePoiCategories();
   let formKey = "category-create";
   if (categories.selectedCategory) {
@@ -35,14 +39,16 @@ export function PoiCategoryOverview() {
           <RefreshCw aria-hidden="true" className="size-4" />
           {t("Refresh")}
         </Button>
-        <Button
-          type="button"
-          onClick={categories.openCreateSheet}
-          disabled={categories.isLoading || categories.errorMessage !== null}
-        >
-          <Plus aria-hidden="true" className="size-4" />
-          {t("Add Category")}
-        </Button>
+        {canCreate && (
+          <Button
+            type="button"
+            onClick={categories.openCreateSheet}
+            disabled={categories.isLoading || categories.errorMessage !== null}
+          >
+            <Plus aria-hidden="true" className="size-4" />
+            {t("Add Category")}
+          </Button>
+        )}
       </PageLayoutHeader>
 
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-card px-4 py-3">
@@ -93,16 +99,18 @@ export function PoiCategoryOverview() {
         onSubmit={categories.submitForm}
       />
 
-      <PoiCategoryDeleteSheet
-        open={categories.isDeleteOpen}
-        category={categories.deleteCategory}
-        confirmationCode={categories.deleteConfirmationCode}
-        isDeleting={categories.isDeleting}
-        errorMessage={categories.deleteError}
-        onConfirmationCodeChange={categories.setDeleteConfirmationCode}
-        onOpenChange={categories.changeDeleteOpen}
-        onConfirm={categories.confirmDelete}
-      />
+      {canDelete && (
+        <PoiCategoryDeleteSheet
+          open={categories.isDeleteOpen}
+          category={categories.deleteCategory}
+          confirmationCode={categories.deleteConfirmationCode}
+          isDeleting={categories.isDeleting}
+          errorMessage={categories.deleteError}
+          onConfirmationCodeChange={categories.setDeleteConfirmationCode}
+          onOpenChange={categories.changeDeleteOpen}
+          onConfirm={categories.confirmDelete}
+        />
+      )}
     </PageLayout>
   );
 }

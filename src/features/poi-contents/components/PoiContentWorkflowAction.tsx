@@ -1,6 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
+import { usePermissions } from "@/features/auth/components/PermissionProvider";
 import {
   CONTENT_STATUS,
   CONTENT_WORKFLOW_ACTION,
@@ -15,11 +16,15 @@ export function PoiContentWorkflowAction({
   onReview,
   onPublish,
 }: PoiContentWorkflowActionProps) {
+  const { can } = usePermissions();
+  const canUpdate = can("Narration Content Management", "update");
+  const canApprove = can("Narration Content Management", "approve");
+  const canPublish = can("Narration Content Management", "publish");
   const action = getPoiContentWorkflowAction(content.content_status);
   const publishDisabled =
     disabled || content.content_status === CONTENT_STATUS.PUBLISHED;
 
-  if (action === CONTENT_WORKFLOW_ACTION.SUBMIT) {
+  if (action === CONTENT_WORKFLOW_ACTION.SUBMIT && canUpdate) {
     return (
       <Button
         type="button"
@@ -35,7 +40,7 @@ export function PoiContentWorkflowAction({
     );
   }
 
-  if (action === CONTENT_WORKFLOW_ACTION.RESUBMIT) {
+  if (action === CONTENT_WORKFLOW_ACTION.RESUBMIT && canUpdate) {
     return (
       <Button
         type="button"
@@ -51,7 +56,7 @@ export function PoiContentWorkflowAction({
     );
   }
 
-  if (action === CONTENT_WORKFLOW_ACTION.REVIEW) {
+  if (action === CONTENT_WORKFLOW_ACTION.REVIEW && canApprove) {
     return (
       <Button
         type="button"
@@ -67,7 +72,7 @@ export function PoiContentWorkflowAction({
     );
   }
 
-  if (action === CONTENT_WORKFLOW_ACTION.PUBLISH) {
+  if (action === CONTENT_WORKFLOW_ACTION.PUBLISH && canPublish) {
     return (
       <Button
         type="button"

@@ -18,6 +18,7 @@ export function PermissionMatrix({
   actions,
   rows,
   onPermissionChange,
+  canUpdate,
 }: PermissionMatrixProps) {
   const { t } = usePreferences();
 
@@ -77,6 +78,7 @@ export function PermissionMatrix({
                         <Switch
                           size="sm"
                           checked={cell.checked}
+                          disabled={!canUpdate}
                           aria-label={`${t(cell.action.name)} · ${t(row.managementFunction.name)}`}
                           onCheckedChange={function updatePermission(checked) {
                             onPermissionChange(permission.id, checked);

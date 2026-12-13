@@ -35,6 +35,7 @@ export function PoisTable({
   onCopyPoi,
   regions,
   categories,
+  canUpdate,
 }: PoisTableProps) {
   const { t, locale } = usePreferences();
   const columns: readonly DataTableColumn<PointOfInterest>[] = [
@@ -129,14 +130,18 @@ export function PoisTable({
       headerClassName: "w-12 text-right",
       className: "w-12 text-right",
       cell: function renderActions(poi) {
+        let editAction: (() => void) | undefined;
+        if (canUpdate) {
+          editAction = function handleEdit() {
+            onEditPoi(poi);
+          };
+        }
         return (
           <MoreMenu
             onView={function handleView() {
               onViewPoi(poi);
             }}
-            onEdit={function handleEdit() {
-              onEditPoi(poi);
-            }}
+            onEdit={editAction}
             onCopy={function handleCopy() {
               onCopyPoi(poi);
             }}
