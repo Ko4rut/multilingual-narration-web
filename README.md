@@ -54,6 +54,7 @@ Tạo `.env.local` để khai báo backend và secret session local:
 
 ```bash
 BACKEND_API_URL=http://127.0.0.1:8000/api/v1
+BACKEND_REFRESH_COOKIE_NAME=refresh_token
 AUTH_SECRET=replace-with-a-private-random-value
 ```
 
@@ -174,17 +175,17 @@ Kiểm tra diff sau khi thêm để tránh công cụ ghi đè token hoặc conv
 
 ## Xác thực và giới hạn hiện tại
 
-Credential được kiểm tra bởi MNR Backend. Login thành công giữ Access Token trong
-cookie HttpOnly, SameSite=Lax.
+Credential được kiểm tra bởi MNR Backend. Login thành công giữ Access Token và
+Refresh Token trong cookie HttpOnly, SameSite=Lax. Proxy tự xoay Refresh Token khi
+Access Token sắp hết hạn; logout thu hồi `UserSession` ở backend trước khi xóa cookie Web.
 
 Trước khi nối dữ liệu thật cần:
 
 1. Cấu hình `BACKEND_API_URL`, JWT backend và `AUTH_SECRET` riêng cho từng môi trường.
-2. Bổ sung refresh-token rotation ở lớp web để tự cấp lại Access Token khi hết hạn.
-3. Nối các feature còn dùng mock bằng adapter có validation tại boundary.
-4. Kiểm tra authorization tại mỗi action/service được bảo vệ.
-5. Không đưa secret hoặc token server vào biến có prefix `NEXT_PUBLIC_`.
-6. Bổ sung test cho lỗi mạng, dữ liệu không hợp lệ, session hết hạn và phân quyền.
+2. Nối các feature còn dùng mock bằng adapter có validation tại boundary.
+3. Kiểm tra authorization tại mỗi action/service được bảo vệ.
+4. Không đưa secret hoặc token server vào biến có prefix `NEXT_PUBLIC_`.
+5. Bổ sung test cho lỗi mạng, dữ liệu không hợp lệ, session hết hạn và phân quyền.
 
 ## Tài liệu liên quan
 
