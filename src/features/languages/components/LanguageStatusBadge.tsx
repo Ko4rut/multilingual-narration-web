@@ -1,5 +1,5 @@
 import { StatusBadge } from "@/components/shared/StatusBadge";
-import { usePreferences } from "@/features/settings/hooks/use-preferences";
+import { usePreferences } from "@/features/preferences/hooks/use-preferences";
 import {
   LANGUAGE_STATUS,
   LANGUAGE_STATUS_LABELS,

@@ -10,7 +10,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { usePreferences } from "@/features/settings/hooks/use-preferences";
+import { usePreferences } from "@/features/preferences/hooks/use-preferences";
 import type { PermissionMatrixProps } from "../types/role.types";
 
 export function PermissionMatrix({
@@ -18,6 +18,7 @@ export function PermissionMatrix({
   actions,
   rows,
   onPermissionChange,
+  canUpdate,
 }: PermissionMatrixProps) {
   const { t } = usePreferences();
 
@@ -43,7 +44,7 @@ export function PermissionMatrix({
                 return (
                   <TableHead
                     key={action.id}
-                    className="text-center text-[10px] uppercase text-foreground"
+                    className="text-center text-[10px] capitalize text-foreground"
                   >
                     {t(action.name)}
                   </TableHead>
@@ -64,9 +65,14 @@ export function PermissionMatrix({
                       return (
                         <TableCell
                           key={cell.action.id}
-                          className="text-center text-muted-foreground/60"
+                          className="text-center"
                         >
-                          <span aria-label={t("Not applicable")}>—</span>
+                          <Switch
+                            size="sm"
+                            checked={false}
+                            disabled
+                            aria-label={`${t(cell.action.name)} · ${t(row.managementFunction.name)} · ${t("Not applicable")}`}
+                          />
                         </TableCell>
                       );
                     }
@@ -77,6 +83,7 @@ export function PermissionMatrix({
                         <Switch
                           size="sm"
                           checked={cell.checked}
+                          disabled={!canUpdate}
                           aria-label={`${t(cell.action.name)} · ${t(row.managementFunction.name)}`}
                           onCheckedChange={function updatePermission(checked) {
                             onPermissionChange(permission.id, checked);

@@ -14,7 +14,8 @@ import {
   PageLayoutStat,
 } from "@/components/shared/PageLayout";
 import { Button } from "@/components/ui/button";
-import { usePreferences } from "@/features/settings/hooks/use-preferences";
+import { usePreferences } from "@/features/preferences/hooks/use-preferences";
+import { usePermissions } from "@/features/auth/components/PermissionProvider";
 import { useLanguages } from "../hooks/use-languages";
 import { LanguageFormSheet } from "./LanguageFormSheet";
 import { LanguagesTable } from "./LanguagesTable";
@@ -22,6 +23,9 @@ import { LanguagesTable } from "./LanguagesTable";
 /** Trang tổng quan và quản lý danh mục ngôn ngữ của hệ thống. */
 export function LanguageOverview() {
   const { t, locale } = usePreferences();
+  const { can } = usePermissions();
+  const canCreate = can("Language Management", "create");
+  const canUpdate = can("Language Management", "update");
   const {
     isLoading,
     isSaving,
@@ -53,9 +57,11 @@ export function LanguageOverview() {
         title="Language Management"
         description="Manage supported languages for narration content"
       >
-        <Button type="button" onClick={openCreateSheet} disabled={isLoading || isSaving || errorMessage !== null}>
-          {t("Add Language")}
-        </Button>
+        {canCreate && (
+          <Button type="button" onClick={openCreateSheet}>
+            {t("Add Language")}
+          </Button>
+        )}
       </PageLayoutHeader>
 
       <PageLayoutOverview aria-label={t("Language overview")}>
@@ -109,7 +115,8 @@ export function LanguageOverview() {
           onViewLanguage={openViewSheet}
           onEditLanguage={openEditSheet}
           onToggleStatus={handleToggleStatus}
-        />}
+          canUpdate={canUpdate}
+        />
       </PageLayoutContent>
 
       <LanguageFormSheet
@@ -122,6 +129,7 @@ export function LanguageOverview() {
         onOpenChange={handleSheetOpenChange}
         onSubmit={handleSubmit}
         onEdit={editSelectedLanguage}
+        canUpdate={canUpdate}
       />
     </PageLayout>
   );

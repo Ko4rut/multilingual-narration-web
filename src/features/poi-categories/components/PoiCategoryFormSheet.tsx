@@ -2,8 +2,9 @@
 
 import { FeatureFormSheet, FormField } from "@/components/shared/FeatureFormSheet";
 import { Button } from "@/components/ui/button";
+import { usePermissions } from "@/features/auth/components/PermissionProvider";
 import { Input } from "@/components/ui/input";
-import { usePreferences } from "@/features/settings/hooks/use-preferences";
+import { usePreferences } from "@/features/preferences/hooks/use-preferences";
 import type { PoiCategoryFormSheetProps } from "../types/poi-category.types";
 
 /** Shared create/view/edit sheet. Category code is immutable after creation. */
@@ -17,6 +18,8 @@ export function PoiCategoryFormSheet({
   onEdit,
   onSubmit,
 }: PoiCategoryFormSheetProps) {
+  const { can } = usePermissions();
+  const canUpdate = can("POI Management", "update");
   const { t } = usePreferences();
   const isView = mode === "view";
   const isCreate = mode === "create";
@@ -54,7 +57,7 @@ export function PoiCategoryFormSheet({
           >
             {t(dismissLabel)}
           </Button>
-          {isView && (
+          {isView && canUpdate && (
             <Button type="button" onClick={onEdit}>
               {t("Edit")}
             </Button>

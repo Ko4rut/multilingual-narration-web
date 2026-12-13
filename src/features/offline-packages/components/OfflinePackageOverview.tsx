@@ -11,7 +11,7 @@ import {
   PageLayoutStat,
 } from "@/components/shared/PageLayout";
 import { Button } from "@/components/ui/button";
-import { usePreferences } from "@/features/settings/hooks/use-preferences";
+import { usePreferences } from "@/features/preferences/hooks/use-preferences";
 
 import { useOfflinePackageManagement } from "../hooks/use-offline-package-management";
 import { summarizeOfflinePackages } from "../utils";

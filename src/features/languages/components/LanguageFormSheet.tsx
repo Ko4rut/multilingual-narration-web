@@ -20,6 +20,7 @@ export function LanguageFormSheet({
   onOpenChange,
   onSubmit,
   onEdit,
+  canUpdate,
   isSaving,
 }: LanguageFormSheetProps) {
   const { t, description, statusOptions } = useLanguageFormSheet(mode);
@@ -33,7 +34,7 @@ export function LanguageFormSheet({
       entityLabel={t("Language")}
       description={description}
       onSubmit={onSubmit}
-      canEdit={isViewMode}
+      canEdit={isViewMode && canUpdate}
       onEdit={onEdit}
       footer={
         <div className="flex w-full justify-end gap-2">

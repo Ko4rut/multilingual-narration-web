@@ -9,7 +9,8 @@ import {
   DataTableToolbar,
 } from "@/components/shared/DataTable";
 import { MoreMenu } from "@/components/shared/MoreMenu";
-import { usePreferences } from "@/features/settings/hooks/use-preferences";
+import { usePreferences } from "@/features/preferences/hooks/use-preferences";
+import { usePermissions } from "@/features/auth/components/PermissionProvider";
 import type { DataTableColumn } from "@/types/shared/data-table.types";
 import type { PoiCategoriesTableProps, PoiCategory } from "../types/poi-category.types";
 
@@ -22,6 +23,9 @@ export function PoiCategoriesTable({
   onDeleteCategory,
 }: PoiCategoriesTableProps) {
   const { t } = usePreferences();
+  const { can } = usePermissions();
+  const canUpdate = can("POI Management", "update");
+  const canDelete = can("POI Management", "delete");
   const columns: readonly DataTableColumn<PoiCategory>[] = [
     {
       id: "category",
@@ -58,11 +62,19 @@ export function PoiCategoriesTable({
       headerClassName: "w-12 text-right",
       className: "w-12 text-right",
       cell: function renderActions(category) {
+        let editAction: (() => void) | undefined;
+        let deleteAction: (() => void) | undefined;
+        if (canUpdate) {
+          editAction = function editCategory() { onEditCategory(category); };
+        }
+        if (canDelete) {
+          deleteAction = function deleteCategory() { onDeleteCategory(category); };
+        }
         return (
           <MoreMenu
             onView={function viewCategory() { onViewCategory(category); }}
-            onEdit={function editCategory() { onEditCategory(category); }}
-            onDelete={function deleteCategory() { onDeleteCategory(category); }}
+            onEdit={editAction}
+            onDelete={deleteAction}
           />
         );
       },

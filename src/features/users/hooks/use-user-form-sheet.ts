@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 
-import { usePreferences } from "@/features/settings/hooks/use-preferences";
+import { usePreferences } from "@/features/preferences/hooks/use-preferences";
 import type {
   FeatureFormMode,
   FormComboboxOption,

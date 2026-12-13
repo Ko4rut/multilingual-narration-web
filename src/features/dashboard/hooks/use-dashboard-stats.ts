@@ -1,6 +1,6 @@
 "use client";
 
-import { usePreferences } from "@/features/settings/hooks/use-preferences";
+import { usePreferences } from "@/features/preferences/hooks/use-preferences";
 import type { DashboardSummary, StatCardProps } from "../types";
 
 export function useDashboardStats(summary: DashboardSummary): StatCardProps[] {

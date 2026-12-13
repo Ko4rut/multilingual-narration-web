@@ -5,13 +5,14 @@ import { redirect } from "next/navigation";
 import { getApiErrorMessage } from "@/service/api";
 import {
   loginWithCredentials,
-  type LoginApiResponse,
+  revokeAuthentication,
+  type AuthenticationResult,
 } from "./api/auth.api";
 import {
   ACCESS_TOKEN_COOKIE,
   createSession,
+  REFRESH_TOKEN_COOKIE,
   SESSION_COOKIE,
-  SESSION_SECONDS,
 } from "./session";
 import type { LoginState } from "./types/auth.types";
 
@@ -22,7 +23,7 @@ export async function login(_state: LoginState, form: FormData): Promise<LoginSt
     return { error: "Invalid email or password" };
   }
 
-  let result: LoginApiResponse;
+  let result: AuthenticationResult;
   try {
     result = await loginWithCredentials(email, password);
   } catch (error) {
@@ -30,9 +31,9 @@ export async function login(_state: LoginState, form: FormData): Promise<LoginSt
   }
 
   const cookieStore = await cookies();
-  cookieStore.set(SESSION_COOKIE, createSession(), {
+  cookieStore.set(SESSION_COOKIE, createSession(result.refreshTokenMaxAge), {
     httpOnly: true, secure: process.env.NODE_ENV === "production",
-    sameSite: "lax", path: "/", maxAge: SESSION_SECONDS,
+    sameSite: "lax", path: "/", maxAge: result.refreshTokenMaxAge,
   });
   cookieStore.set(ACCESS_TOKEN_COOKIE, result.access_token, {
     httpOnly: true,
@@ -41,12 +42,28 @@ export async function login(_state: LoginState, form: FormData): Promise<LoginSt
     path: "/",
     maxAge: result.expires_in,
   });
+  cookieStore.set(REFRESH_TOKEN_COOKIE, result.refreshToken, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    path: "/",
+    maxAge: result.refreshTokenMaxAge,
+  });
   redirect("/dashboard");
 }
 
 export async function logout() {
   const cookieStore = await cookies();
+  const refreshToken = cookieStore.get(REFRESH_TOKEN_COOKIE)?.value;
+  if (refreshToken) {
+    try {
+      await revokeAuthentication(refreshToken);
+    } catch {
+      // Local cookies must still be cleared when the backend is unavailable.
+    }
+  }
   cookieStore.delete(SESSION_COOKIE);
   cookieStore.delete(ACCESS_TOKEN_COOKIE);
+  cookieStore.delete(REFRESH_TOKEN_COOKIE);
   redirect("/login");
 }

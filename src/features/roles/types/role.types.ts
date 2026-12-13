@@ -25,6 +25,7 @@ export interface RoleAction {
 export interface ManagementFunction {
   id: string;
   name: string;
+  description: string | null;
 }
 
 /** Quyền kết hợp một chức năng quản trị với một hành động. */
@@ -74,6 +75,7 @@ export interface PermissionMatrixProps {
   actions: readonly RoleAction[];
   rows: readonly PermissionMatrixRow[];
   onPermissionChange: (permissionId: string, checked: boolean) => void;
+  canUpdate: boolean;
 }
 
 /** Thuộc tính điều khiển sheet tạo vai trò mới. */
@@ -86,6 +88,8 @@ export interface RoleFormSheetProps {
 
 export interface RoleManagementData {
   roles: Role[];
+  actions: RoleAction[];
+  managementFunctions: ManagementFunction[];
   permissions: Permission[];
   rolePermissions: RolePermission[];
   users: import("@/features/users/types/user.types").ManagerUser[];

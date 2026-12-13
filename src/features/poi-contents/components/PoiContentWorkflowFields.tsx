@@ -2,7 +2,7 @@
 
 import { FormField } from "@/components/shared/FeatureFormSheet";
 import { Input } from "@/components/ui/input";
-import { usePreferences } from "@/features/settings/hooks/use-preferences";
+import { usePreferences } from "@/features/preferences/hooks/use-preferences";
 import type { PoiContentWorkflowFieldsProps } from "../types/poi-content.types";
 import { formatPoiContentTimestamp } from "../utils/poi-content.utils";
 

@@ -8,7 +8,7 @@ import {
   PageLayoutOverview,
   PageLayoutStat,
 } from "@/components/shared/PageLayout";
-import { usePreferences } from "@/features/settings/hooks/use-preferences";
+import { usePreferences } from "@/features/preferences/hooks/use-preferences";
 import { useAudios } from "../hooks/use-audios";
 import { AudioPreview } from "./AudioPreview";
 import { AudioTable } from "./AudioTable";

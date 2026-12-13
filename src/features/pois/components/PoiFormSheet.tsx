@@ -28,6 +28,7 @@ export function PoiFormSheet({
   qrCodeDataUrl,
   isQrLoading,
   onDownloadQrCode,
+  canUpdate,
 }: PoiFormSheetProps) {
   const {
     t,
@@ -49,7 +50,7 @@ export function PoiFormSheet({
       entityLabel={t("Point of Interest")}
       description={description}
       onSubmit={onSubmit}
-      canEdit={isViewMode}
+      canEdit={isViewMode && canUpdate}
       onEdit={onEdit}
     >
 

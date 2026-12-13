@@ -30,9 +30,10 @@ import { navigation } from "@/constants/navigation";
 import { logout } from "@/features/auth/actions";
 import { getUserInitials } from "@/features/auth/utils/auth-user.utils";
 import type { AuthenticatedUser } from "@/features/auth/types/auth.types";
-import { usePreferences } from "@/features/settings/hooks/use-preferences";
+import { usePreferences } from "@/features/preferences/hooks/use-preferences";
 import { useSidebarNavigation } from "@/hooks/use-sidebar-navigation";
 import type { SidebarNavigationItemProps } from "@/types/layout/sidebar.types";
+import { usePermissions } from "@/features/auth/components/PermissionProvider";
 
 /** Hiển thị một liên kết điều hướng và đánh dấu liên kết của trang hiện tại. */
 function NavigationItem({ item, isActive, onNavigate }: SidebarNavigationItemProps) {
@@ -67,6 +68,7 @@ export function Sidebar({ currentUser }: { currentUser: AuthenticatedUser }) {
   const { t } = usePreferences();
   const { closeMobileSidebar, isActive } = useSidebarNavigation();
   const initials = getUserInitials(currentUser.full_name);
+  const { can } = usePermissions();
 
   return (
     <ShadcnSidebar collapsible="icon" className="border-sidebar-border">
@@ -91,6 +93,15 @@ export function Sidebar({ currentUser }: { currentUser: AuthenticatedUser }) {
       <SidebarContent className="gap-0">
         {/* renderNavigationGroup: hiển thị từng nhóm điều hướng theo cấu hình. */}
         {navigation.map(function renderNavigationGroup(group) {
+          const visibleItems = group.items.filter(function filterNavigationItem(item) {
+            if (!("permission" in item)) {
+              return true;
+            }
+            return can(item.permission[0], item.permission[1]);
+          });
+          if (visibleItems.length === 0) {
+            return null;
+          }
           return (
             <SidebarGroup key={group.label} className="py-1.5">
               <SidebarGroupLabel className="px-2 text-[9px] uppercase tracking-wide text-sidebar-foreground/55">
@@ -99,7 +110,7 @@ export function Sidebar({ currentUser }: { currentUser: AuthenticatedUser }) {
               <SidebarGroupContent>
                 <SidebarMenu>
                   {/* renderNavigationItem: hiển thị từng mục trong nhóm hiện tại. */}
-                  {group.items.map(function renderNavigationItem(item) {
+                  {visibleItems.map(function renderNavigationItem(item) {
                     return (
                       <NavigationItem
                         key={item.href}

@@ -12,7 +12,7 @@ import {
   ComboboxValue,
 } from "@/components/ui/combobox";
 import { COMBOBOX_MATCH_TRIGGER_WIDTH_CLASS } from "@/constants/components";
-import { usePreferences } from "@/features/settings/hooks/use-preferences";
+import { usePreferences } from "@/features/preferences/hooks/use-preferences";
 import type { DataTableFilterOption } from "@/types/shared/data-table.types";
 import type { PoiContentPoiComboboxProps } from "../types/poi-content.types";
 

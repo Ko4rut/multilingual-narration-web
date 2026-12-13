@@ -32,4 +32,10 @@ export type AuthenticatedUser = {
   created_at: string;
   last_updated_at: string;
   last_login_at: string | null;
+  permissions: PermissionGrant[];
+};
+
+export type PermissionGrant = {
+  function_name: string;
+  action_name: string;
 };

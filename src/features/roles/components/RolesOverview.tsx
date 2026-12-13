@@ -6,7 +6,8 @@ import {
   PageLayoutHeader,
 } from "@/components/shared/PageLayout";
 import { Button } from "@/components/ui/button";
-import { usePreferences } from "@/features/settings/hooks/use-preferences";
+import { usePreferences } from "@/features/preferences/hooks/use-preferences";
+import { usePermissions } from "@/features/auth/components/PermissionProvider";
 import { useRoles } from "../hooks/use-roles";
 import { PermissionMatrix } from "./PermissionMatrix";
 import { RoleDirectory } from "./RoleDirectory";
@@ -14,6 +15,9 @@ import { RoleFormSheet } from "./RoleFormSheet";
 
 export function RolesOverview() {
   const { t } = usePreferences();
+  const { can } = usePermissions();
+  const canCreate = can("Access Control", "create");
+  const canUpdate = can("Access Control", "update");
   const {
     actions,
     selectedRole,
@@ -37,9 +41,11 @@ export function RolesOverview() {
         title="Role-Based Access Control"
         description="Configure roles, permissions, and access levels for system users."
       >
-        <Button type="button" onClick={openCreateSheet} disabled={isLoading}>
-          {t("Create New Role")}
-        </Button>
+        {canCreate && (
+          <Button type="button" onClick={openCreateSheet} disabled={isLoading}>
+            {t("Create New Role")}
+          </Button>
+        )}
       </PageLayoutHeader>
 
       <PageLayoutContent className="grid gap-5 lg:grid-cols-[minmax(16rem,0.75fr)_minmax(0,1.75fr)]">
@@ -66,16 +72,19 @@ export function RolesOverview() {
           actions={actions}
           rows={matrixRows}
           onPermissionChange={handlePermissionChange}
+          canUpdate={canUpdate}
         />
         )}
       </PageLayoutContent>
 
-      <RoleFormSheet
-        open={isCreateSheetOpen}
-        errorMessage={roleFormError}
-        onOpenChange={handleCreateSheetOpenChange}
-        onSubmit={handleCreateRole}
-      />
+      {canCreate && (
+        <RoleFormSheet
+          open={isCreateSheetOpen}
+          errorMessage={roleFormError}
+          onOpenChange={handleCreateSheetOpenChange}
+          onSubmit={handleCreateRole}
+        />
+      )}
     </PageLayout>
   );
 }

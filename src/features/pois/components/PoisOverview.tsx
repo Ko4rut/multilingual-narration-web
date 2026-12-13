@@ -9,13 +9,17 @@ import {
   PageLayoutStat,
 } from "@/components/shared/PageLayout";
 import { Button } from "@/components/ui/button";
-import { usePreferences } from "@/features/settings/hooks/use-preferences";
+import { usePreferences } from "@/features/preferences/hooks/use-preferences";
+import { usePermissions } from "@/features/auth/components/PermissionProvider";
 import { usePois } from "../hooks/use-pois";
 import { PoiFormSheet } from "./PoiFormSheet";
 import { PoisTable } from "./PoisTable";
 
 export function PoisOverview() {
   const { t, locale } = usePreferences();
+  const { can } = usePermissions();
+  const canCreate = can("POI Management", "create");
+  const canUpdate = can("POI Management", "update");
   const {
     pois,
     regions,
@@ -56,9 +60,11 @@ export function PoisOverview() {
         title="Point of Interest Management"
         description="Manage POI location, activation and synchronization metadata."
       >
-        <Button type="button" onClick={openCreateSheet} disabled={isLoading}>
-          {t("Add POI")}
-        </Button>
+        {canCreate && (
+          <Button type="button" onClick={openCreateSheet} disabled={isLoading}>
+            {t("Add POI")}
+          </Button>
+        )}
       </PageLayoutHeader>
       <PageLayoutOverview aria-label={t("POI overview")}>
         <PageLayoutStat
@@ -105,6 +111,7 @@ export function PoisOverview() {
           onViewPoi={openViewSheet}
           onEditPoi={openEditSheet}
           onCopyPoi={handleCopyPoi}
+          canUpdate={canUpdate}
         />
       </PageLayoutContent>
       <PoiFormSheet
@@ -122,6 +129,7 @@ export function PoisOverview() {
         qrCodeDataUrl={qrCodeDataUrl}
         isQrLoading={isQrLoading}
         onDownloadQrCode={handleDownloadQrCode}
+        canUpdate={canUpdate}
       />
     </PageLayout>
   );

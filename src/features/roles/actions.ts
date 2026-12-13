@@ -5,6 +5,8 @@ import { getManagerUsers } from "@/features/users/api/users.api";
 import { getApiErrorMessage } from "@/service/api";
 import {
   createRole,
+  getActions,
+  getManagementFunctions,
   getPermissions,
   getRolePermissions,
   getRoles,
@@ -25,8 +27,10 @@ export async function loadRoleManagement(): Promise<
       return { data: null, error: "Your API session has expired. Please sign in again." };
     }
 
-    const [roles, permissions, users] = await Promise.all([
+    const [roles, actions, managementFunctions, permissions, users] = await Promise.all([
       getRoles(accessToken),
+      getActions(accessToken),
+      getManagementFunctions(accessToken),
       getPermissions(accessToken),
       getManagerUsers(accessToken),
     ]);
@@ -42,6 +46,8 @@ export async function loadRoleManagement(): Promise<
     return {
       data: {
         roles,
+        actions,
+        managementFunctions,
         permissions,
         users,
         rolePermissions: permissionsByRole.flat(),

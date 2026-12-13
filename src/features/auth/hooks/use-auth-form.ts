@@ -4,7 +4,7 @@ import { useForm } from "react-hook-form";
 import { login } from "../actions";
 import { authContent } from "../constants/auth.constants";
 import type { AuthFormValues, AuthNotification } from "../types/auth.types";
-import { usePreferences } from "@/features/settings/hooks/use-preferences";
+import { usePreferences } from "@/features/preferences/hooks/use-preferences";
 
 const NOTIFICATION_DURATION_MS = 1_000;
 
@@ -73,6 +73,7 @@ export function useAuthForm(
     pending,
     notification,
     togglePassword,
+    loginAction,
     onSubmit: form.handleSubmit(handleSubmit),
   };
 }

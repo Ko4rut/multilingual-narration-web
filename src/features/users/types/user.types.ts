@@ -44,6 +44,7 @@ export interface UsersTableProps {
   roles: readonly ManagerRole[];
   onViewUser: (user: ManagerUser) => void;
   onEditUser: (user: ManagerUser) => void;
+  canUpdate: boolean;
 }
 
 /** Thuộc tính điều khiển sheet tạo mới, xem và chỉnh sửa người dùng. */
@@ -56,6 +57,7 @@ export interface UserFormSheetProps {
   onOpenChange: (open: boolean) => void;
   onSubmit: (formData: FormData) => void | Promise<void>;
   onEdit: () => void;
+  canUpdate: boolean;
 }
 
 export interface ManagerUserPage {

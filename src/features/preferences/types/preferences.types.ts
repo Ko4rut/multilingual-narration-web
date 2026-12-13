@@ -20,22 +20,3 @@ export type PreferencesContextValue = {
   setLocale: (value: Locale) => void;
   setTheme: (value: Theme) => void;
 };
-
-export type ApplicationDefaultsProps = {
-  language: string;
-  theme: string;
-  onLanguageChange(e: React.ChangeEvent<HTMLSelectElement>): void;
-  onThemeChange(e: React.ChangeEvent<HTMLSelectElement>): void;
-};
-
-export type ContentWorkflowProps = {
-  autoPublish: boolean;
-  requireApproval: boolean;
-  onTogglePublish(): void;
-  onToggleApproval(): void;
-};
-
-export type GeofenceConfigProps = {
-  triggerRadius: number;
-  onRadiusChange(e: React.ChangeEvent<HTMLInputElement>): void;
-};

@@ -1,7 +1,7 @@
 "use client";
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { usePreferences } from "@/features/settings/hooks/use-preferences";
+import { usePreferences } from "@/features/preferences/hooks/use-preferences";
 import { cn } from "@/lib/utils";
 import type { RoleDirectoryProps } from "../types/role.types";
 import { formatRoleDate } from "../utils/role.utils";

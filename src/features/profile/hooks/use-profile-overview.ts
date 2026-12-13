@@ -1,7 +1,7 @@
 "use client";
 
 import { CalendarDays, Clock3, IdCard, Mail, ShieldCheck, UserRound } from "lucide-react";
-import { usePreferences } from "@/features/settings/hooks/use-preferences";
+import { usePreferences } from "@/features/preferences/hooks/use-preferences";
 import type { EmployeeProfile, ProfileInfoItem } from "../types/profile.types";
 
 /** Chuẩn bị dữ liệu backend đã dịch và định dạng cho màn hình hồ sơ. */

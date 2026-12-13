@@ -9,13 +9,17 @@ import {
   PageLayoutStat,
 } from "@/components/shared/PageLayout";
 import { Button } from "@/components/ui/button";
-import { usePreferences } from "@/features/settings/hooks/use-preferences";
+import { usePreferences } from "@/features/preferences/hooks/use-preferences";
+import { usePermissions } from "@/features/auth/components/PermissionProvider";
 import { useUsers } from "../hooks/use-users";
 import { UserFormSheet } from "./UserFormSheet";
 import { UsersTable } from "./UsersTable";
 
 export function UsersOverview() {
   const { t, locale } = usePreferences();
+  const { can } = usePermissions();
+  const canCreate = can("User Management", "create");
+  const canUpdate = can("User Management", "update");
   const {
     users,
     roles,
@@ -43,13 +47,15 @@ export function UsersOverview() {
     <PageLayout>
       {/* --- PageHeader --- */}
       <PageLayoutHeader title={t("User Management")} description={t("Manage administrator accounts, roles and access status.")}>
-        <Button
-          type="button"
-          onClick={openCreateSheet}
-          disabled={isLoading || roles.length === 0}
-        >
-          {t("Add User")}
-        </Button>
+        {canCreate && (
+          <Button
+            type="button"
+            onClick={openCreateSheet}
+            disabled={isLoading || roles.length === 0}
+          >
+            {t("Add User")}
+          </Button>
+        )}
       </PageLayoutHeader>
 
       {/* --- PageOverview --- */}
@@ -92,6 +98,7 @@ export function UsersOverview() {
           roles={roles}
           onViewUser={openViewSheet}
           onEditUser={openEditSheet}
+          canUpdate={canUpdate}
         />
       </PageLayoutContent>
 
@@ -106,6 +113,7 @@ export function UsersOverview() {
         onOpenChange={handleSheetOpenChange}
         onSubmit={handleSubmit}
         onEdit={editSelectedUser}
+        canUpdate={canUpdate}
       />
     </PageLayout>
   );

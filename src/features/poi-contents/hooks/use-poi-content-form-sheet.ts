@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
-import { usePreferences } from "@/features/settings/hooks/use-preferences";
+import { usePreferences } from "@/features/preferences/hooks/use-preferences";
 import type { FeatureFormMode, FormComboboxOption } from "@/types/shared/feature-form.types";
 import { LANGUAGE_STATUS } from "../constants/language.constants";
 import type { Language } from "../types/language.types";

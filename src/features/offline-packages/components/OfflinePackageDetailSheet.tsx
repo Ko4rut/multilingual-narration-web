@@ -3,7 +3,7 @@
 /** Drawer đọc metadata release và danh sách item của Offline Package. */
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { StatusBadge } from "@/components/shared/StatusBadge";
-import { usePreferences } from "@/features/settings/hooks/use-preferences";
+import { usePreferences } from "@/features/preferences/hooks/use-preferences";
 
 import type { OfflinePackageDetailSheetProps } from "../types";
 import {

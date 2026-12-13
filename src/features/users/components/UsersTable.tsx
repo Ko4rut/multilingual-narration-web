@@ -11,7 +11,7 @@ import {
   DataTableToolbarActions,
 } from "@/components/shared/DataTable";
 import { MoreMenu } from "@/components/shared/MoreMenu";
-import { usePreferences } from "@/features/settings/hooks/use-preferences";
+import { usePreferences } from "@/features/preferences/hooks/use-preferences";
 import type {
   DataTableColumn,
   DataTableFilter,
@@ -21,7 +21,7 @@ import type { ManagerUser, UsersTableProps } from "../types/user.types";
 import { formatUserTimestamp, getUserRoleName } from "../utils/user.utils";
 import { UserStatusBadge } from "./UserStatusBadge";
 
-export function UsersTable({ users, roles, onViewUser, onEditUser }: UsersTableProps) {
+export function UsersTable({ users, roles, onViewUser, onEditUser, canUpdate }: UsersTableProps) {
   const { t, locale } = usePreferences();
   const roleOptions = roles.map(function createRoleOption(role) {
     return { value: role.id, label: role.name };
@@ -107,14 +107,18 @@ export function UsersTable({ users, roles, onViewUser, onEditUser }: UsersTableP
       headerClassName: "w-12 text-right",
       className: "w-12 text-right",
       cell: function renderActions(user) {
+        let editAction: (() => void) | undefined;
+        if (canUpdate) {
+          editAction = function handleEdit() {
+            onEditUser(user);
+          };
+        }
         return (
           <MoreMenu
             onView={function handleView() {
               onViewUser(user);
             }}
-            onEdit={function handleEdit() {
-              onEditUser(user);
-            }}
+            onEdit={editAction}
           />
         );
       },

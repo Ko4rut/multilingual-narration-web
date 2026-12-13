@@ -5,7 +5,7 @@ import {
   PageLayoutContent,
   PageLayoutHeader,
 } from "@/components/shared/PageLayout";
-import { usePreferences } from "@/features/settings/hooks/use-preferences";
+import { usePreferences } from "@/features/preferences/hooks/use-preferences";
 import { useRegions } from "../hooks/use-regions";
 import { RegionsTable } from "./RegionsTable";
 

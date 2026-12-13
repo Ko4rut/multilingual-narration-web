@@ -31,6 +31,7 @@ export function AuthForm({ defaultEmail, defaultPassword }: AuthFormProps) {
     pending,
     notification,
     togglePassword,
+    loginAction,
     onSubmit,
   } = useAuthForm(defaultEmail, defaultPassword);
   let passwordType = "password";
@@ -121,7 +122,7 @@ export function AuthForm({ defaultEmail, defaultPassword }: AuthFormProps) {
       </header>
 
       <Form {...form}>
-        <form onSubmit={onSubmit} className={styles.form}>
+        <form action={loginAction} onSubmit={onSubmit} className={styles.form}>
           <FormField
             control={form.control}
             name="email"

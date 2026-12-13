@@ -2,7 +2,7 @@
 
 import { AudioLines, CircleAlert } from "lucide-react";
 import { StatusBadge } from "@/components/shared/StatusBadge";
-import { usePreferences } from "@/features/settings/hooks/use-preferences";
+import { usePreferences } from "@/features/preferences/hooks/use-preferences";
 import type { PoiContent } from "../types/poi-content.types";
 
 type PoiContentPublishSectionProps = {

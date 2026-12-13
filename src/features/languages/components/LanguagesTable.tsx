@@ -12,7 +12,7 @@ import {
 } from "@/components/shared/DataTable";
 import { MoreMenu } from "@/components/shared/MoreMenu";
 import { Switch } from "@/components/ui/switch";
-import { usePreferences } from "@/features/settings/hooks/use-preferences";
+import { usePreferences } from "@/features/preferences/hooks/use-preferences";
 import type {
   DataTableColumn,
   DataTableFilter,
@@ -34,6 +34,7 @@ export function LanguagesTable({
   onViewLanguage,
   onEditLanguage,
   onToggleStatus,
+  canUpdate,
   isBusy,
 }: LanguagesTableProps) {
   const { t } = usePreferences();
@@ -103,6 +104,7 @@ export function LanguagesTable({
             <Switch
               disabled={isBusy}
               checked={isSupported}
+              disabled={!canUpdate}
               onCheckedChange={function handleStatusChange() {
                 onToggleStatus(language);
               }}
@@ -121,14 +123,18 @@ export function LanguagesTable({
       headerClassName: "w-12 text-right",
       className: "w-12 text-right",
       cell: function renderActions(language) {
+        let editAction: (() => void) | undefined;
+        if (canUpdate) {
+          editAction = function handleEdit() {
+            onEditLanguage(language);
+          };
+        }
         return (
           <MoreMenu
             onView={function handleView() {
               onViewLanguage(language);
             }}
-            onEdit={function handleEdit() {
-              if (!isBusy) onEditLanguage(language);
-            }}
+            onEdit={editAction}
           />
         );
       },
