@@ -102,9 +102,8 @@ export function LanguagesTable({
         return (
           <div className="flex min-w-44 items-center gap-3">
             <Switch
-              disabled={isBusy}
+              disabled={isBusy || !canUpdate}
               checked={isSupported}
-              disabled={!canUpdate}
               onCheckedChange={function handleStatusChange() {
                 onToggleStatus(language);
               }}
