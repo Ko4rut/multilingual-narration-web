@@ -23,8 +23,8 @@ export const navigation = [
   ] },
   { label: "Catalog", items: [
     { href: "/languages", label: "Language Management", glyph: Languages, permission: ["Language Management", "read"] },
-    { href: "/regions", label: "Regions", glyph: Map },
-    { href: "/poi-categories", label: "POI Categories", glyph: Tags, permission: ["POI Management", "read"] },
+    { href: "/regions", label: "Region Management", glyph: Map },
+    { href: "/poi-categories", label: "POI Category Management", glyph: Tags, permission: ["POI Management", "read"] },
   ] },
   { label: "System", items: [
     { href: "/users", label: "User Management", glyph: Users, permission: ["User Management", "read"] },
