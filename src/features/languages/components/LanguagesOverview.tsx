@@ -109,14 +109,16 @@ export function LanguageOverview() {
             </Button>
           </div>
         )}
-        {!isLoading && <LanguagesTable
-          isBusy={isSaving || errorMessage !== null}
-          languages={languages}
-          onViewLanguage={openViewSheet}
-          onEditLanguage={openEditSheet}
-          onToggleStatus={handleToggleStatus}
-          canUpdate={canUpdate}
-        />
+        {!isLoading && (
+          <LanguagesTable
+            isBusy={isSaving || errorMessage !== null}
+            languages={languages}
+            onViewLanguage={openViewSheet}
+            onEditLanguage={openEditSheet}
+            onToggleStatus={handleToggleStatus}
+            canUpdate={canUpdate}
+          />
+        )}
       </PageLayoutContent>
 
       <LanguageFormSheet
